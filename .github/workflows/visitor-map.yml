@@ -9,7 +9,7 @@ name: Update visitor map
 
 on:
   schedule:
-    - cron: "17 5 * * 2,4"  # Tuesdays and Thursdays at 05:17 UTC (off the hour: GitHub throttles :00)
+    - cron: "0 8 * * 2,4"  # Tuesdays and Thursdays at 08:00 UTC (midnight PST, 01:00 PDT)
   workflow_dispatch:
 
 permissions:
