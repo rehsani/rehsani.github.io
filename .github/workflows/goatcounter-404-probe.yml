@@ -1,0 +1,37 @@
+name: GoatCounter 404 probe
+
+# Temporary diagnostic for the intermittent HTTP 404 in visitor-map.yml.
+# Calls the same endpoint 20 times and logs status, backend IP, timing and
+# response headers. Odd attempts send the Python urllib User-Agent the real
+# script uses; even attempts send curl's default, to test UA-dependent errors.
+# Runs only on pushes to its own branch; delete the branch when done.
+
+on:
+  push:
+    branches: [diag-goatcounter-404]
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Probe GoatCounter API
+        env:
+          GOATCOUNTER_SITE: ${{ secrets.GOATCOUNTER_SITE }}
+          GOATCOUNTER_TOKEN: ${{ secrets.GOATCOUNTER_TOKEN }}
+        run: |
+          host="${GOATCOUNTER_SITE}.goatcounter.com"
+          url="https://${host}/api/v0/stats/locations?limit=100&start=2020-01-01"
+          echo "DNS:"; getent ahosts "$host" | awk '{print $1}' | sort -u
+          for i in $(seq 1 20); do
+            if [ $((i % 2)) -eq 1 ]; then ua="Python-urllib/3.12"; else ua="curl/default"; fi
+            echo "=== attempt $i $(date -u +%H:%M:%S) ua=$ua"
+            ua_flag=()
+            [ "$ua" != "curl/default" ] && ua_flag=(-A "$ua")
+            curl -sS "${ua_flag[@]}" -o body.txt -D headers.txt \
+              -w "status=%{http_code} ip=%{remote_ip} time=%{time_total}s\n" \
+              -H "Authorization: Bearer ${GOATCOUNTER_TOKEN}" \
+              -H "Content-Type: application/json" "$url" || echo "curl exit $?"
+            cat headers.txt
+            head -c 200 body.txt; echo
+            sleep 15
+          done
