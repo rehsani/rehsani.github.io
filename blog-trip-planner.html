@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Racing the Sunset: The Tool I Built for Our Coast-to-Coast Drive — Reza Ehsani</title>
+  <meta name="description" content="A free road trip planner for winter drives: toll-free routes, daylight shading for where and when you drive, hourly weather along the road, local times across time zones, and Costco stops. Built for a Seattle to Washington, DC drive.">
+  <link rel="canonical" href="https://rehsani.github.io/blog-trip-planner.html">
+
+  <!-- Open Graph for rich previews -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Racing the Sunset: The Tool I Built for Our Coast-to-Coast Drive — Reza Ehsani">
+  <meta property="og:description" content="A free road trip planner for winter drives: toll-free routes, daylight shading for where and when you drive, hourly weather along the road, local times across time zones, and Costco stops. Built for a Seattle to Washington, DC drive.">
+  <meta property="og:url" content="https://rehsani.github.io/blog-trip-planner.html">
+  <meta property="og:image" content="https://rehsani.github.io/images/trip-planner-overview.png">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Racing the Sunset: The Tool I Built for Our Coast-to-Coast Drive — Reza Ehsani">
+  <meta name="twitter:description" content="A free road trip planner for winter drives: toll-free routes, daylight shading for where and when you drive, hourly weather along the road, local times across time zones, and Costco stops. Built for a Seattle to Washington, DC drive.">
+  <meta name="twitter:image" content="https://rehsani.github.io/images/trip-planner-overview.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/nav.js" defer></script>
+  <!-- GoatCounter: cookieless, no IPs stored. Feeds data/visitors.json via the visitor-map workflow. -->
+  <script data-goatcounter="https://rehsani.goatcounter.com/count"
+          async src="//gc.zgo.at/count.js"></script>
+  <style>
+    /* Post-specific extras only; the shared .blog-article core lives in css/style.css.
+       The img rule below re-declares the shared one to add a hairline border. */
+    .blog-article img { max-width: 100%; height: auto; display: block; border-radius: 6px; border: 1px solid rgba(255,255,255,0.12); }
+    .blog-article .launch { display: inline-block; margin: 0.5rem 0 0.5rem; background: #7eb8da; color: #10202b; font-weight: 700; padding: 0.7rem 1.3rem; border-radius: 8px; text-decoration: none; }
+    .blog-article .launch:hover { background: #9ccbe6; text-decoration: none; }
+    /* Photos centered; only the legend floats beside its text. */
+    .blog-article figure:not(.float-right) img { margin: 0 auto; }
+    .blog-article .stats { display: flex; gap: 1rem; flex-wrap: wrap; margin: 1rem 0 1.5rem; }
+    .blog-article .stats div { background: rgba(126, 184, 218, 0.1); border-radius: 8px; padding: 0.6rem 1rem; }
+    .blog-article .stats div { color: rgba(255,255,255,0.85); font-size: 0.9rem; }
+    .blog-article .stats strong { display: block; font-size: 1.3rem; color: #7eb8da; }
+    /* The shared stylesheet has no h3 rule, so it would fall back to black on the dark page. */
+    .blog-article h3 { font-size: 1.05rem; font-weight: 600; color: #fff; margin: 1.75rem 0 0.6rem; }
+    .blog-article .float-right { float: right; width: 180px; margin: 0.25rem 0 1rem 1.5rem; }
+    .blog-article .clear { clear: both; }
+    @media (max-width: 520px) { .blog-article .float-right { float: none; width: 180px; margin: 1rem auto; } }
+  </style>
+</head>
+<body>
+  <header class="top-bar">
+    <nav>
+      <a href="index.html" class="name">Reza Ehsani</a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html#about">About</a></li>
+        <li class="dropdown">
+          <button type="button" class="dropdown-toggle" aria-expanded="false" aria-haspopup="true">Tools</button>
+          <ul class="dropdown-menu">
+            <li><a href="tax-tool/index.html">US Tax Map</a></li>
+            <li><a href="https://github.com/rehsani/lake-area-gee" target="_blank">Lake Area from Space</a></li>
+            <li><a href="https://github.com/rehsani/alphacamels" target="_blank">AlphaCAMELS</a></li>
+          </ul>
+        </li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="https://scholar.google.com/citations?view_op=list_works&hl=en&user=kGu8lPYAAAAJ" target="_blank">Publications</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="landing" style="min-height: 20vh;"></div>
+
+  <article class="blog-article">
+    <a href="blog.html" class="back">← Back to blog</a>
+    <h1>Racing the Sunset</h1>
+    <p class="meta">The tool I built for our coast-to-coast drive</p>
+
+    <p><a href="trip-planner/index.html" class="launch">Open the Road Trip Planner →</a></p>
+
+    <p>
+      Driving across the country in December sounds romantic until you start planning it. The sun sets
+      before 4:30 in Montana, a storm on the plains can close an interstate for a day, and somewhere in
+      North Dakota your phone quietly switches time zones on you. Every map app I tried could draw a
+      line from Seattle to DC. None of them could tell me what I actually wanted to know: <em>are we
+      going to be driving in the dark, what will the weather be when we get there, and what time will it
+      be when we finally pull in?</em>
+    </p>
+    <p>
+      So, being me, I built something. It started as a quick map for our own trip and kept growing
+      until it felt like a real tool, and at some point I figured other people might find it useful too.
+      So here it is, free and public. Fair warning: I haven't stress-tested it to death. If you manage to
+      break it, <a href="index.html#contact">tell me</a> and I'll fix it.
+    </p>
+
+    <h2>The one stop we couldn't skip</h2>
+    <p>
+      Almost everything about this trip was up for debate except one stop: <strong>Theodore Roosevelt
+      National Park</strong>, right outside Medora, North Dakota. Earlier this year we'd checked off the
+      two national parks in South Dakota, Wind Cave and Badlands, and this was the last one left in that
+      corner of the country. Let's just say Medora isn't on the way to anywhere. I honestly can't picture
+      us ending up out there again any time soon, so it was now or never. Everything else got planned
+      around it.
+    </p>
+
+    <h2>Our route</h2>
+    <p>
+      From Seattle we went through Spokane, Medora, Minneapolis, Madison, Chicago and Columbus, and
+      finally DC. One leg a day, no toll roads.
+    </p>
+    <div class="stats">
+      <div><strong>2,858 mi</strong>of driving</div>
+      <div><strong>~44 h</strong>behind the wheel</div>
+      <div><strong>7</strong>driving days</div>
+      <div><strong>4</strong>time zones</div>
+    </div>
+    <p>
+      The big one was Spokane to Medora: 821 miles, almost 12 hours, through Idaho, all of Montana and
+      into North Dakota. The easy one was Madison to Chicago, less than three hours. If you open the
+      planner, this is the trip you'll see first, so feel free to play with ours before you build your own.
+    </p>
+    <p>
+      One thing I learned the hard way: the free routing service behind the tool won't plan a single leg
+      longer than about <strong>930 miles</strong> (1,500 km) in a straight line. Seattle to Minneapolis in
+      one go? Not happening. Then again, you probably shouldn't drive that in one day anyway. Just add a
+      stop in between.
+    </p>
+
+    <figure>
+      <a href="trip-planner/index.html">
+        <picture>
+          <source type="image/webp" srcset="images/trip-planner-overview.webp">
+          <img src="images/trip-planner-overview.png" alt="Road trip planner showing a toll-free route from Seattle to Washington, DC with weather icons along the road, a trip panel and a legend" width="1400" height="900">
+        </picture>
+      </a>
+      <figcaption>Our whole trip in the planner: stops at the top right, departure times at the bottom
+      left, and a forecast every 60 miles along the way.</figcaption>
+    </figure>
+
+    <h2>How to use it</h2>
+
+    <h3>Building your trip</h3>
+    <figure>
+        <picture>
+          <source type="image/webp" srcset="images/trip-planner-panel.webp">
+          <img src="images/trip-planner-panel.png" alt="Trip panel listing stops with departure dates, local time zones and move and remove buttons" width="447" height="315">
+        </picture>
+        <figcaption>The trip panel.</figcaption>
+    </figure>
+        <p>
+          Everything happens in the panel at the bottom left. Type an address or a place into the box
+          and hit <em>Add</em>, and it lands at the end of your list. Changed your mind about a stop? Drag
+          its pin somewhere else on the map. It renames itself and the routes redraw. The arrows and the
+          ✕ on each row reorder or remove stops.
+        </p>
+        <p>
+          Lost a pin? Click a stop's name in the legend, or its colored dot in the panel, and the map flies
+          right to it. And if you make a mess, <em>Reset trip</em> brings ours back.
+        </p>
+
+    <h3>Leave whenever you want</h3>
+    <p>
+      Every stop gets its own departure date and time, and it's always the <strong>local time</strong>
+      there. The little label next to it (PST, MST, CST, EST) tells you which zone you're in, so you're
+      never doing time zone math in your head. Tick the box when you're driving on from that stop, and
+      leave it empty when you're staying put, like a two-night stop. Pick any day and time you like. Out of
+      the box, it assumes you leave at 7 am every day, starting tomorrow.
+    </p>
+    <p>
+      Hover anywhere on a route and it tells you what time it'll be when you get there, how far into the
+      leg you are, how much driving is still ahead, which highway you're on, and the forecast for that
+      hour. Routes skip toll roads by default. Uncheck <em>Avoid tolls</em> if you don't mind paying.
+    </p>
+
+    <h3>Will it be dark?</h3>
+    <p>
+      This was the whole reason I started. The route is shaded by how much daylight you'll have at each
+      point at the moment you drive through it: <strong>white</strong> in daylight, <strong>gray</strong>
+      around sunset or sunrise, <strong>black</strong> once it's dark. It works out where the sun is for
+      that exact spot and time, so it knows the days are shorter up north and that the clock jumps when
+      you cross into a new time zone.
+    </p>
+    <figure>
+      <picture>
+        <source type="image/webp" srcset="images/trip-planner-daylight.webp">
+        <img src="images/trip-planner-daylight.png" alt="Route across Montana fading from white to gray to black as the sun sets, with a tooltip showing local time, miles, driving time and weather" width="1175" height="435">
+      </picture>
+      <figcaption>Spokane to Medora in December: bright past Bozeman, sunset near Billings, dark the rest
+      of the way.</figcaption>
+    </figure>
+    <p>
+      For us it settled an argument. Leave Spokane at 7 am and the sun is gone by Billings, which means
+      the last few hours to Medora are in the dark on a road we'd never driven. Change the departure time
+      and you can watch the black part shrink or grow.
+    </p>
+
+    <h3>What's the weather going to do?</h3>
+    <p>
+      Along each route there's a forecast every 60 miles, and here's the part I like: each one is for the
+      <strong>hour you'll actually be there</strong>, not for right now. Hover over an icon for the
+      temperature, rain or snow, and wind. If you see a <strong>red ring</strong>, pay attention: that's
+      snow, ice, fog, heavy rain, storms or gusts of 40 mph or more. You can space the forecasts closer
+      or further apart (20 to 100 miles) at the bottom of the panel.
+    </p>
+    <figure>
+      <picture>
+        <source type="image/webp" srcset="images/trip-planner-weather.webp">
+        <img src="images/trip-planner-weather.png" alt="Weather icons along the route in eastern Montana and North Dakota, with a tooltip showing the forecast for the time the car passes" width="1100" height="240">
+      </picture>
+      <figcaption>Forecasts along I-94, each for the hour we'd drive by.</figcaption>
+    </figure>
+    <p>
+      The catch: forecasts only reach <strong>16 days out</strong>. If your trip is further away than that,
+      you'll see question marks until it gets closer. The forecasts come from
+      <a href="https://open-meteo.com/" target="_blank">Open-Meteo</a>.
+    </p>
+
+    <h3>Costco, obviously</h3>
+    <p>
+      I'll admit it: Costco is my favorite road trip stop. Cheap gas, and a restroom you're not afraid of.
+      Turn on the Costco layer and the map shows every Costco within 2 miles of your route. The ones with
+      a little pump badge have a gas station. Hover over one to see how far off the road it is and about
+      what time you'd get there, and click it to open it in Google Maps.
+    </p>
+    <figure>
+      <picture>
+        <source type="image/webp" srcset="images/trip-planner-costco.webp">
+        <img src="images/trip-planner-costco.png" alt="Costco locations along the route through Chicago, with a tooltip showing distance from the route and the time you'd pass" width="715" height="840">
+      </picture>
+      <figcaption>Plenty of options through Chicago.</figcaption>
+    </figure>
+
+    <h3>Showing and hiding things</h3>
+    <figure class="float-right">
+      <picture>
+        <source type="image/webp" srcset="images/trip-planner-legend.webp">
+        <img src="images/trip-planner-legend.png" alt="Legend with the trip's stops and toggles for routes, weather forecasts and Costco" width="212" height="432">
+      </picture>
+      <figcaption>The legend.</figcaption>
+    </figure>
+    <p>
+      The legend at the top right isn't just a legend. Click things in it:
+    </p>
+    <ul>
+      <li><strong>A stop's name</strong> takes you to that stop.</li>
+      <li><strong>Route</strong> hides or shows the routes.</li>
+      <li><strong>Forecast every 60 mi</strong> hides or shows the weather icons.</li>
+      <li><strong>Within 2 mi of the route</strong> turns the Costcos on or off.</li>
+    </ul>
+    <p>
+      Routes and weather are on when the page opens. Costco starts off, because once it's on, the map
+      around big cities gets busy fast.
+    </p>
+    <p>
+      The color bar under <em>Light while driving</em> is the key for the daylight shading, and the red
+      ring note under the weather tells you what counts as bad driving weather.
+    </p>
+
+    <h2 class="clear">A few honest caveats</h2>
+    <ul>
+      <li><strong>It assumes you never stop.</strong> Times, daylight and weather are for driving straight
+        through. Real life has gas, food and that one detour, so leave yourself some slack.</li>
+      <li><strong>About 930 miles per leg, max.</strong> Longer than that in a straight line and you'll
+        need a stop in between.</li>
+      <li><strong>Your trip stays on your computer.</strong> Stops and times are saved in your browser, not
+        on any server. They'll be there next time, until you hit <em>Reset trip</em>.</li>
+      <li><strong>It runs on free services.</strong> Routes come from
+        <a href="https://valhalla.github.io/valhalla/" target="_blank">Valhalla</a> on OpenStreetMap data,
+        place search from Nominatim, forecasts from Open-Meteo, and the satellite imagery from Esri. They're
+        generous, so please don't hammer them.</li>
+    </ul>
+
+    <p>
+      That's what got us from one ocean to the other. If it helps you plan your own drive, I'd love to
+      hear about it. And if you break it, I'd love to hear about that even more.
+    </p>
+
+    <p><a href="trip-planner/index.html" class="launch">Open the Road Trip Planner →</a></p>
+  </article>
+</body>
+</html>
