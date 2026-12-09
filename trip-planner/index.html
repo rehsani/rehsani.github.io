@@ -2,11 +2,24 @@
 <html>
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Road Trip Planner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<!-- Site-wide styles first (shared top bar / Tools dropdown), then the tool's own. -->
+<link rel="stylesheet" href="../css/style.css">
+<script src="../js/nav.js" defer></script>
+<!-- GoatCounter: cookieless, no IPs stored. Feeds data/visitors.json via the visitor-map workflow. -->
+<script data-goatcounter="https://rehsani.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <style>
 html, body, #map { margin: 0; height: 100%; background: #000; }
+/* The site's body padding clears its fixed top bar, so the map fills the rest of the window.
+   z-index 0 keeps the map's own layers below the bar's Tools dropdown. */
+#map { position: relative; z-index: 0; }
 .legend { background: rgba(25,25,25,0.8); border: 1px solid rgba(255,255,255,0.2);
   color: #efefef; font: 13px "Open Sans", Verdana, Arial, sans-serif; padding: 6px 10px; }
 .legend .item { display: flex; align-items: center; gap: 8px; padding: 1px 0; }
@@ -72,6 +85,28 @@ html, body, #map { margin: 0; height: 100%; background: #000; }
 </style>
 </head>
 <body>
+<header class="top-bar">
+  <nav>
+    <a href="../index.html" class="name">Reza Ehsani</a>
+    <ul class="nav-links">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="../index.html#about">About</a></li>
+      <li class="dropdown">
+        <button type="button" class="dropdown-toggle" aria-expanded="false" aria-haspopup="true">Tools</button>
+        <ul class="dropdown-menu">
+          <li><a href="../tax-tool/index.html">US Tax Map</a></li>
+          <li><a href="index.html">Road Trip Planner</a></li>
+          <li><a href="https://github.com/rehsani/lake-area-gee" target="_blank">Lake Area from Space</a></li>
+          <li><a href="https://github.com/rehsani/alphacamels" target="_blank">AlphaCAMELS</a></li>
+        </ul>
+      </li>
+      <li><a href="../blog-trip-planner.html">Write-up</a></li>
+      <li><a href="../blog.html">Blog</a></li>
+      <li><a href="https://scholar.google.com/citations?view_op=list_works&hl=en&user=kGu8lPYAAAAJ" target="_blank">Publications</a></li>
+      <li><a href="../index.html#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
 <div id="map"></div>
 <script>
 // Trip planner: stops in order, each with an optional departure. A stop with "leave" checked is
