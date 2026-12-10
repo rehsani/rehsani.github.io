@@ -23,6 +23,7 @@ The output file is the single declared artifact: data/visitors.json.
 import argparse
 import json
 import sys
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -37,6 +38,12 @@ DEFAULT_START = "2020-01-01"
 # Rows per request. The endpoint's own default is 20; it is paginated with
 # `offset` and signals continuation with a `more` flag in the response.
 PAGE_SIZE = 100
+
+# GoatCounter's API now and then answers a valid request with HTTP 404
+# {"error":"not found"} and serves the same request fine a minute or two later.
+# Retry that, rate limiting, server errors and network errors before failing.
+RETRY_STATUSES = {404, 429, 500, 502, 503, 504}
+RETRY_WAITS = (30, 60, 120)  # seconds before the 2nd, 3rd and 4th attempt
 
 # GoatCounter reports locations as ISO 3166-1 alpha-2, optionally with a region
 # suffix ("US-CA"). The world-atlas TopoJSON keys features by ISO 3166-1
@@ -119,14 +126,21 @@ def fetch_page(site, token, start, timeout, offset):
         "Authorization": f"Bearer {token}",
         "Content-Type": "application/json",
     })
-    try:
-        with urllib.request.urlopen(req, timeout=timeout) as resp:
-            return json.load(resp)
-    except urllib.error.HTTPError as e:
+    for attempt, wait in enumerate((*RETRY_WAITS, None), start=1):
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                return json.load(resp)
+        except urllib.error.HTTPError as e:
+            problem = f"GoatCounter API returned HTTP {e.code}: {e.read().decode(errors='replace')[:300]}"
+            retry = e.code in RETRY_STATUSES
+        except urllib.error.URLError as e:
+            problem = f"Could not reach the GoatCounter API: {e.reason}"
+            retry = True
         # Fail loudly: a silent empty result would quietly blank the map.
-        sys.exit(f"GoatCounter API returned HTTP {e.code}: {e.read().decode(errors='replace')[:300]}")
-    except urllib.error.URLError as e:
-        sys.exit(f"Could not reach the GoatCounter API: {e.reason}")
+        if not retry or wait is None:
+            sys.exit(problem)
+        print(f"Attempt {attempt} failed ({problem}); retrying in {wait} s.", file=sys.stderr)
+        time.sleep(wait)
 
 
 def fetch_locations(site, token, start, timeout):
