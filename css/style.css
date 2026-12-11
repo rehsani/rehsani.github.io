@@ -1,34 +1,24 @@
+/* --bar-h is the height of the fixed .top-bar. The bar grows when the nav
+   wraps, so it is re-declared at each breakpoint below; everything that has to
+   clear the bar reads it from here. scroll-padding-top keeps in-page targets
+   such as #about from landing underneath the bar. */
 html {
+  --bar-h: 4.5rem; /* bar is 71px above 800px */
   scroll-behavior: smooth;
+  scroll-padding-top: var(--bar-h);
 }
 
 /* padding-top clears the fixed .top-bar, so it has to be part of body's own
    height rather than added on top of min-height -- hence border-box. Without it
    body's box is 4.5rem + max(100vh, content) and every page scrolls by exactly
-   the padding even when the content fits. The bar grows when the nav wraps, so
-   the padding is re-declared to match at each breakpoint below. */
+   the padding even when the content fits. */
 body {
   box-sizing: border-box;
   margin: 0;
-  padding-top: 4.5rem; /* bar is 71px above 800px */
+  padding-top: var(--bar-h);
   min-height: 100vh;
   font-family: 'Inter', sans-serif;
   background: #0d0d0d;
-}
-
-/* Hide from sight but keep it in the accessibility tree and readable by screen
-   readers (display:none / visibility:hidden would remove it from both). */
-.visually-hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  margin: -1px;
-  padding: 0;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  clip-path: inset(50%);
-  white-space: nowrap;
-  border: 0;
 }
 
 .top-bar {
@@ -166,6 +156,83 @@ html:not(.js-nav) .top-bar .nav-links .dropdown-toggle:focus-visible + .dropdown
   height: 180px;
   background: linear-gradient(to top, #0d0d0d, transparent);
   pointer-events: none;
+}
+
+/* Home page only: the cover carries the hero text. The blog posts reuse
+   .landing as a short banner strip, so none of this belongs on the base rule. */
+.landing-hero {
+  /* svh is the viewport with the mobile browser's address bar showing, so the
+     buttons are on screen at first load; vh is the fallback. */
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  box-sizing: border-box;
+  /* body's padding-top pushes the bottom of this box below the fold by the
+     height of the bar, so the bottom padding is that height plus the gap
+     wanted under the hero. */
+  padding: 0 1.5rem calc(var(--bar-h) + 4rem);
+}
+
+/* Taller, darker fade that doubles as the scrim behind the hero text. */
+.landing-hero::after {
+  height: 70%;
+  background: linear-gradient(to top, #0d0d0d 12%, rgba(13, 13, 13, 0.85) 50%, transparent);
+}
+
+/* Hero text over the cover image */
+.hero {
+  position: relative;
+  z-index: 1;
+  max-width: 760px;
+  text-align: center;
+  color: #fff;
+}
+/* The shadow keeps the text legible where it rises above the scrim, as it does
+   on short viewports such as a phone in landscape. */
+.hero h1,
+.hero-tagline {
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.75);
+}
+.hero h1 {
+  margin: 0;
+  font-size: clamp(2.5rem, 7vw, 4.5rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+.hero-tagline {
+  margin: 1rem 0 0;
+  font-size: clamp(1rem, 2.2vw, 1.3rem);
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.85);
+}
+.hero-actions {
+  margin-top: 1.75rem;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+.hero-btn {
+  padding: 0.7rem 1.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 999px;
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+}
+.hero-btn:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+.hero-btn-primary {
+  background: #fff;
+  border-color: #fff;
+  color: #0d0d0d;
+}
+.hero-btn-primary:hover {
+  background: rgba(255, 255, 255, 0.85);
 }
 
 /* Page 2: About - full width, own background image */
@@ -408,8 +475,13 @@ html:not(.js-nav) .top-bar .nav-links .dropdown-toggle:focus-visible + .dropdown
 
 @media (max-width: 800px) {
   /* The nav stacks under the name here, taking the bar to 82px. */
-  body {
-    padding-top: 5.75rem;
+  html {
+    --bar-h: 5.75rem;
+  }
+
+  .landing-hero {
+    padding-left: 1rem;
+    padding-right: 1rem;
   }
 
   .top-bar {
@@ -460,8 +532,8 @@ html:not(.js-nav) .top-bar .nav-links .dropdown-toggle:focus-visible + .dropdown
    bar to 110px. Measured with Inter loaded, which is the widest case -- the
    system fallback is narrower and does not reach a third row at all. */
 @media (max-width: 400px) {
-  body {
-    padding-top: 7.5rem;
+  html {
+    --bar-h: 7.5rem;
   }
 }
 
