@@ -192,6 +192,7 @@ html:not(.js-nav) .top-bar .nav-links .dropdown-toggle:focus-visible + .dropdown
 /* The shadow keeps the text legible where it rises above the scrim, as it does
    on short viewports such as a phone in landscape. */
 .hero h1,
+.hero-role,
 .hero-tagline {
   text-shadow: 0 2px 16px rgba(0, 0, 0, 0.75);
 }
@@ -202,8 +203,16 @@ html:not(.js-nav) .top-bar .nav-links .dropdown-toggle:focus-visible + .dropdown
   line-height: 1.05;
   letter-spacing: -0.02em;
 }
-.hero-tagline {
+/* The role stays on one line at every width: the type scales with the viewport
+   instead of wrapping, which would strand the second role on its own line. */
+.hero-role {
   margin: 1rem 0 0;
+  font-size: clamp(0.68rem, 3.2vw, 1.35rem);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.hero-tagline {
+  margin: 0.5rem 0 0;
   font-size: clamp(1rem, 2.2vw, 1.3rem);
   line-height: 1.5;
   color: rgba(255, 255, 255, 0.85);
@@ -528,12 +537,27 @@ html:not(.js-nav) .top-bar .nav-links .dropdown-toggle:focus-visible + .dropdown
   }
 }
 
-/* The nav-links row wraps onto a second line at 400px and narrower, taking the
-   bar to 110px. Measured with Inter loaded, which is the widest case -- the
-   system fallback is narrower and does not reach a third row at all. */
-@media (max-width: 400px) {
-  html {
-    --bar-h: 7.5rem;
+/* On a phone the nav links used to wrap, leaving "Contact" alone on a third
+   row. Keep them on one row instead: spread them across the bar and let the
+   type shrink with the viewport. The tool pages carry a seventh link
+   ("Write-up"), so they get the smaller size; it is also what a browser
+   without :has() falls back to. The bar therefore stays two rows tall at every
+   width below 800px, and --bar-h needs no further step. */
+@media (max-width: 520px) {
+  .top-bar .nav-links {
+    width: 100%;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    gap: 0;
+  }
+  .top-bar .nav-links > li > a,
+  .top-bar .nav-links > li > .dropdown-toggle {
+    font-size: clamp(0.64rem, 2.95vw, 0.9rem);
+    white-space: nowrap;
+  }
+  .top-bar .nav-links:not(:has(> li:nth-child(7))) > li > a,
+  .top-bar .nav-links:not(:has(> li:nth-child(7))) > li > .dropdown-toggle {
+    font-size: clamp(0.72rem, 3.4vw, 0.9rem);
   }
 }
 

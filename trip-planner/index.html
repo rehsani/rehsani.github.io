@@ -82,6 +82,31 @@ html, body, #map { margin: 0; height: 100%; background: #000; }
 .trip .title.head { display: flex; justify-content: space-between; align-items: center; gap: 10px; }  /* Reset trip at the right of the title */
 .trip select { font: 12px "Open Sans", Verdana, Arial, sans-serif; background: #222; color: #eee;
   border: 1px solid rgba(255,255,255,0.3); color-scheme: dark; }
+/* Phones: the legend and the trip panel together are larger than the map, so each folds down to its
+   title (see foldable() below) and only one is open at a time. */
+.legend .foldbtn { display: none; }
+@media (max-width: 700px) {
+  .legend .foldbtn { display: block; width: 100%; padding: 4px 0; background: none; border: 0; color: inherit;
+    font: inherit; font-weight: 600; text-align: left; cursor: pointer; }
+  .legend.folded .body { display: none; }
+  .legend.fold { box-sizing: border-box; max-width: calc(100vw - 20px); overflow-y: auto;
+    max-height: calc(100vh - var(--bar-h, 5.75rem) - 7rem); max-height: calc(100dvh - var(--bar-h, 5.75rem) - 7rem); }
+  .trip.fold:not(.folded) { width: calc(100vw - 20px); }
+  /* Each stop takes two rows: name and move buttons, then the departure. */
+  .trip .stop { grid-template-columns: 14px 18px minmax(0, 1fr) auto; row-gap: 4px; margin: 10px 0;
+    grid-template-areas: "dot name name moves" ". drive depart tz"; }
+  .trip .stop > .dot { grid-area: dot; }
+  .trip .stop > .name { grid-area: name; }
+  .trip .stop > .drive { grid-area: drive; }
+  .trip .stop > .depart { grid-area: depart; }
+  .trip .stop > .tz { grid-area: tz; }
+  .trip .stop > .moves { grid-area: moves; }
+  .trip .stop > .name, .trip .stop > .depart { width: 100%; min-width: 0; box-sizing: border-box; }
+  /* Below 16px, iOS Safari zooms the whole page when a field takes focus. */
+  .trip input:not([type=checkbox]), .trip select { font-size: 16px; }
+  .trip .moves button { padding: 2px 8px; font-size: 14px; }
+  .trip .hint { max-width: none; }
+}
 </style>
 </head>
 <body>
@@ -767,15 +792,34 @@ const routeProblems = () => tripLegs().map(l => failed.has(l.key) ? failed.get(l
 
 // --- Legend ---
 const line = c => `<svg viewBox="0 0 22 10"><line x1="1" y1="5" x2="21" y2="5" stroke="${c}" stroke-width="3"/></svg>`;
+// A panel that folds down to its title on a phone, where it starts folded. The content goes in .body.
+const narrow = matchMedia('(max-width: 700px)');
+const folds = [];
+function foldable(cls, label) {
+  const wrap = L.DomUtil.create('div', cls + ' fold');
+  wrap.innerHTML = '<button type="button" class="foldbtn"></button><div class="body"></div>';
+  const btn = wrap.firstChild;
+  const set = open => {
+    wrap.classList.toggle('folded', !open);
+    btn.setAttribute('aria-expanded', open);
+    btn.textContent = `${label} ${open ? '▾' : '▸'}`;
+    if (open && narrow.matches) folds.forEach(f => f !== set && f(false));  // a phone has room for one
+  };
+  btn.onclick = () => set(wrap.classList.contains('folded'));
+  folds.push(set);
+  set(!narrow.matches);
+  return wrap;
+}
 const legend = L.control({position: 'topright'});
 legend.onAdd = () => {
-  const div = L.DomUtil.create('div', 'legend');
+  const div = foldable('legend', 'Legend');
   L.DomEvent.disableClickPropagation(div);
+  L.DomEvent.disableScrollPropagation(div);
   return div;
 };
 legend.addTo(map);
 function drawLegend() {
-  const div = legend.getContainer();
+  const div = legend.getContainer().querySelector('.body');
   div.innerHTML = trip.stops.map((p, i) =>
     `<div class="item find" data-i="${i}" title="Show on the map"><span class="dot" style="background:${stopColor(i)}"></span>${esc(p.name)}</div>`).join('') +
     '<div class="title">Routes</div>' +
@@ -812,9 +856,10 @@ function drawLegend() {
 }
 
 // --- Trip panel ---
-const panel = L.control({position: 'bottomleft'});
+// On a phone the attribution wraps across the whole bottom edge, so the panel goes under the legend instead.
+const panel = L.control({position: narrow.matches ? 'topright' : 'bottomleft'});
 panel.onAdd = () => {
-  const div = L.DomUtil.create('div', 'legend trip');
+  const div = foldable('legend trip', 'Trip');
   L.DomEvent.disableClickPropagation(div);
   L.DomEvent.disableScrollPropagation(div);
   return div;
@@ -842,7 +887,7 @@ function departZone(i) {
 }
 let adding = false;  // a place search is under way
 function drawPanel() {
-  const div = panel.getContainer();
+  const div = panel.getContainer().querySelector('.body');
   div.innerHTML = '<div class="title head"><span>Trip: departures in local time</span><button class="reset">Reset trip</button></div>' +
     '<div class="find"><input class="q" placeholder="Add a place: address or name"><button class="add">Add</button></div>' +
     trip.stops.map((s, i, all) => { const last = i === all.length - 1; return `<div class="stop" data-i="${i}">

@@ -97,11 +97,3 @@ footer b { color: rgba(255, 255, 255, 0.85); }
   #controls, #map-wrap { flex: none; width: 100%; }
   .tool-header, footer { padding-left: 1rem; padding-right: 1rem; }
 }
-
-/* This page carries one nav item more than the root pages ("Write-up"), so its
-   bar reaches the 110px three-row height at 475px rather than the 400px in
-   ../css/style.css. Clear the taller bar from here rather than widening the
-   root breakpoint, which would leave every other page with a dead gap. */
-@media (max-width: 475px) {
-  body { padding-top: 7.5rem; }
-}
