@@ -1,16 +1,21 @@
+/* --bar-h is the height of the fixed .top-bar. The bar grows when the nav
+   wraps, so it is re-declared at each breakpoint below; everything that has to
+   clear the bar reads it from here. scroll-padding-top keeps in-page targets
+   such as #about from landing underneath the bar. */
 html {
+  --bar-h: 4.5rem; /* bar is 71px above 800px */
   scroll-behavior: smooth;
+  scroll-padding-top: var(--bar-h);
 }
 
 /* padding-top clears the fixed .top-bar, so it has to be part of body's own
    height rather than added on top of min-height -- hence border-box. Without it
    body's box is 4.5rem + max(100vh, content) and every page scrolls by exactly
-   the padding even when the content fits. The bar grows when the nav wraps, so
-   the padding is re-declared to match at each breakpoint below. */
+   the padding even when the content fits. */
 body {
   box-sizing: border-box;
   margin: 0;
-  padding-top: 4.5rem; /* bar is 71px above 800px */
+  padding-top: var(--bar-h);
   min-height: 100vh;
   font-family: 'Inter', sans-serif;
   background: #0d0d0d;
@@ -139,27 +144,41 @@ html:not(.js-nav) .top-bar .nav-links .dropdown-toggle:focus-visible + .dropdown
   background-repeat: no-repeat;
   background-size: cover;
   background-position: center;
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  box-sizing: border-box;
-  /* body's padding-top pushes the bottom of this 100vh box below the fold by
-     the height of the bar, so the bottom padding is that height plus the gap
-     wanted under the hero. Re-declared with the bar height at each breakpoint. */
-  padding: 0 1.5rem 9rem;
 }
 
-/* Fade at bottom of landing into next section; tall enough to double as the
-   scrim behind the hero text. */
+/* Fade at bottom of landing into next section */
 .landing::after {
   content: '';
   position: absolute;
   bottom: 0;
   left: 0;
   right: 0;
+  height: 180px;
+  background: linear-gradient(to top, #0d0d0d, transparent);
+  pointer-events: none;
+}
+
+/* Home page only: the cover carries the hero text. The blog posts reuse
+   .landing as a short banner strip, so none of this belongs on the base rule. */
+.landing-hero {
+  /* svh is the viewport with the mobile browser's address bar showing, so the
+     buttons are on screen at first load; vh is the fallback. */
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  box-sizing: border-box;
+  /* body's padding-top pushes the bottom of this box below the fold by the
+     height of the bar, so the bottom padding is that height plus the gap
+     wanted under the hero. */
+  padding: 0 1.5rem calc(var(--bar-h) + 4rem);
+}
+
+/* Taller, darker fade that doubles as the scrim behind the hero text. */
+.landing-hero::after {
   height: 70%;
   background: linear-gradient(to top, #0d0d0d 12%, rgba(13, 13, 13, 0.85) 50%, transparent);
-  pointer-events: none;
 }
 
 /* Hero text over the cover image */
@@ -169,6 +188,12 @@ html:not(.js-nav) .top-bar .nav-links .dropdown-toggle:focus-visible + .dropdown
   max-width: 760px;
   text-align: center;
   color: #fff;
+}
+/* The shadow keeps the text legible where it rises above the scrim, as it does
+   on short viewports such as a phone in landscape. */
+.hero h1,
+.hero-tagline {
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.75);
 }
 .hero h1 {
   margin: 0;
@@ -450,12 +475,13 @@ html:not(.js-nav) .top-bar .nav-links .dropdown-toggle:focus-visible + .dropdown
 
 @media (max-width: 800px) {
   /* The nav stacks under the name here, taking the bar to 82px. */
-  body {
-    padding-top: 5.75rem;
+  html {
+    --bar-h: 5.75rem;
   }
 
-  .landing {
-    padding: 0 1rem 8.75rem;
+  .landing-hero {
+    padding-left: 1rem;
+    padding-right: 1rem;
   }
 
   .top-bar {
@@ -506,12 +532,8 @@ html:not(.js-nav) .top-bar .nav-links .dropdown-toggle:focus-visible + .dropdown
    bar to 110px. Measured with Inter loaded, which is the widest case -- the
    system fallback is narrower and does not reach a third row at all. */
 @media (max-width: 400px) {
-  body {
-    padding-top: 7.5rem;
-  }
-
-  .landing {
-    padding-bottom: 10.5rem;
+  html {
+    --bar-h: 7.5rem;
   }
 }
 
