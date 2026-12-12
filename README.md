@@ -17,6 +17,11 @@ finance.
 | `blog-alphacamels.html` | *An open dataset of dynamic AlphaEarth embeddings for 671 US basins* (see [alphacamels](https://github.com/rehsani/alphacamels)) |
 | `blog-timing.html` | *Does Market Timing Matter?* |
 | `blog-401k.html` | *What If You Had Maxed Your 401(k) Every Year?* |
+| `blog-tax-map.html` | *What Taxes Do You Actually Pay?* |
+| `blog-trip-planner.html` | *Racing the Sunset: The Tool I Built for Our Coast-to-Coast Drive* |
+| `blog-agentpair.html` | *Two Agents Are Better Than One* |
+| `tax-tool/` | US Tax Map tool — total tax by county |
+| `trip-planner/` | Road Trip Planner tool |
 | `css/style.css` | Site styles |
 | `images/` | Figures and assets |
 
