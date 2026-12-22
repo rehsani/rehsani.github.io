@@ -1,3 +1,6 @@
 .DS_Store
 __pycache__/
 *.pyc
+
+# Local GoatCounter API token. Never commit.
+token.txt
