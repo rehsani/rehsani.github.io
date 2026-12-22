@@ -96,9 +96,16 @@
     dots.forEach(function (d) {
       placedByCountry[d.alpha2] = (placedByCountry[d.alpha2] || 0) + d.count;
     });
+    // A few ids name more than one feature (Australia's "036" also covers its
+    // Indian Ocean territories), so keep only the largest feature per id; one
+    // country must get one dot.
+    var byId = {};
     features.forEach(function (f) {
-      var n = counts[f.id];
-      if (!n) return;
+      if (!counts[f.id]) return;
+      if (!byId[f.id] || d3.geoArea(f) > d3.geoArea(byId[f.id])) byId[f.id] = f;
+    });
+    Object.keys(byId).forEach(function (id) {
+      var f = byId[id], n = counts[id];
       var alpha2 = regions[ALPHA2_OF[f.id]] ? ALPHA2_OF[f.id] : null;
       var rest = n - (alpha2 ? placedByCountry[alpha2] || 0 : 0);
       if (rest <= 0) return;
