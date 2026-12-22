@@ -17,6 +17,14 @@ both of which silently under-report if left at the API's defaults:
     `more` flag; every page has to be drained or countries past the first page
     are dropped from the total.
 
+For each country listed in REGION_CENTROIDS it also reads the per-region
+breakdown (`/api/v0/stats/locations/{alpha2}`) so the map can place a dot per
+region rather than shading whole countries. GoatCounter returns region names, not
+codes, and today only names them for the US; other countries come back as a
+single unnamed row. Named regions are placed with REGION_CENTROIDS; visits
+whose region is unnamed or not in that table stay in the country total, and
+the page draws that remainder at the country's centre.
+
 The output file is the single declared artifact: data/visitors.json.
 """
 
@@ -85,6 +93,37 @@ ALPHA2_TO_NUMERIC = {
 # feature for it carries a null id, so it could never be joined; it is reported
 # under "unmatched" instead of being silently dropped.
 
+# Approximate geographic centre [lon, lat] of each region GoatCounter names,
+# keyed by country alpha-2, then by the region name exactly as the API returns it.
+# A region missing from this table is not lost: its visits stay in the country
+# total and are drawn at the country's centre.
+REGION_CENTROIDS = {
+    "US": {
+        "Alabama": [-86.8, 32.8], "Alaska": [-152.3, 64.2], "Arizona": [-111.7, 34.3],
+        "Arkansas": [-92.4, 34.9], "California": [-119.4, 37.2], "Colorado": [-105.5, 39.0],
+        "Connecticut": [-72.7, 41.6], "Delaware": [-75.5, 39.0],
+        "District of Columbia": [-77.0, 38.9], "Florida": [-81.7, 28.6],
+        "Georgia": [-83.4, 32.7], "Hawaii": [-157.5, 20.8], "Idaho": [-114.6, 44.4],
+        "Illinois": [-89.2, 40.0], "Indiana": [-86.3, 39.9], "Iowa": [-93.5, 42.1],
+        "Kansas": [-98.4, 38.5], "Kentucky": [-85.3, 37.5], "Louisiana": [-91.9, 31.1],
+        "Maine": [-69.2, 45.4], "Maryland": [-76.8, 39.0], "Massachusetts": [-71.8, 42.3],
+        "Michigan": [-84.7, 43.7], "Minnesota": [-94.3, 46.3], "Mississippi": [-89.7, 32.7],
+        "Missouri": [-92.5, 38.4], "Montana": [-109.6, 47.0], "Nebraska": [-99.8, 41.5],
+        "Nevada": [-116.6, 39.3], "New Hampshire": [-71.6, 43.7], "New Jersey": [-74.7, 40.2],
+        "New Mexico": [-106.1, 34.4], "New York": [-75.5, 42.9],
+        "North Carolina": [-79.4, 35.6], "North Dakota": [-100.5, 47.5], "Ohio": [-82.8, 40.3],
+        "Oklahoma": [-97.5, 35.6], "Oregon": [-120.6, 43.9], "Pennsylvania": [-77.8, 40.9],
+        "Rhode Island": [-71.5, 41.7], "South Carolina": [-80.9, 33.9],
+        "South Dakota": [-100.2, 44.4], "Tennessee": [-86.4, 35.9], "Texas": [-99.3, 31.5],
+        "Utah": [-111.7, 39.3], "Vermont": [-72.7, 44.1], "Virginia": [-78.8, 37.5],
+        "Washington": [-120.5, 47.4], "West Virginia": [-80.6, 38.6],
+        "Wisconsin": [-89.8, 44.6], "Wyoming": [-107.6, 43.0],
+    },
+}
+
+# Pause between per-country region requests, to stay well clear of rate limits.
+REGION_REQUEST_GAP = 0.5  # seconds
+
 
 def parse_args():
     """Command-line interface."""
@@ -104,7 +143,7 @@ def parse_args():
     return p.parse_args()
 
 
-def fetch_page(site, token, start, timeout, offset):
+def fetch_page(site, token, start, timeout, offset, alpha2=None):
     """Return one page of the locations endpoint as the decoded response dict.
 
     Args:
@@ -114,13 +153,16 @@ def fetch_page(site, token, start, timeout, offset):
             history rather than the API's default of one week ago.
         timeout: HTTP timeout in seconds.
         offset: Row offset for pagination; 0 for the first page.
+        alpha2: A country's alpha-2 code to get its per-region breakdown, or
+            None for the per-country list.
     """
     params = {"limit": str(PAGE_SIZE)}
     if start:
         params["start"] = start
     if offset:
         params["offset"] = str(offset)
-    url = (f"https://{site}.goatcounter.com/api/v0/stats/locations"
+    path = "locations" + (f"/{urllib.parse.quote(alpha2)}" if alpha2 else "")
+    url = (f"https://{site}.goatcounter.com/api/v0/stats/{path}"
            f"?{urllib.parse.urlencode(params)}")
     req = urllib.request.Request(url, headers={
         "Authorization": f"Bearer {token}",
@@ -143,7 +185,7 @@ def fetch_page(site, token, start, timeout, offset):
         time.sleep(wait)
 
 
-def fetch_locations(site, token, start, timeout):
+def fetch_locations(site, token, start, timeout, alpha2=None):
     """Return all location stats as a list of {id, name, count} dicts.
 
     Walks every page the endpoint offers. The response's `more` flag marks a
@@ -155,10 +197,12 @@ def fetch_locations(site, token, start, timeout):
         token: API token with "Read statistics" permission.
         start: Start date YYYY-MM-DD for the cumulative window.
         timeout: HTTP timeout in seconds.
+        alpha2: A country's alpha-2 code for its per-region rows (these carry a
+            name and count but no id), or None for the per-country list.
     """
     rows, offset = [], 0
     while True:
-        payload = fetch_page(site, token, start, timeout, offset)
+        payload = fetch_page(site, token, start, timeout, offset, alpha2)
         stats = payload.get("stats")
         if stats is None:
             sys.exit(f"Unexpected API response, no 'stats' key. Got keys: {list(payload)}")
@@ -195,6 +239,73 @@ def to_country_counts(stats):
         # Keep the first display name seen; region rows carry the same country.
         names.setdefault(numeric, (row.get("name") or alpha2).split(",")[0].strip())
     return counts, names, unmatched
+
+
+def fetch_regions(site, token, start, timeout, stats):
+    """Return {alpha2: {region name: {"count", "lonlat"}}} for countries with known regions.
+
+    Only countries that have visits and an entry in REGION_CENTROIDS are asked
+    for, which keeps the number of API calls small. Region names missing from
+    the table (including GoatCounter's unnamed "unknown region" row) are left
+    out; their visits stay in the country total.
+
+    Args:
+        site: GoatCounter site code.
+        token: API token with "Read statistics" permission.
+        start: Start date YYYY-MM-DD for the cumulative window.
+        timeout: HTTP timeout in seconds.
+        stats: The per-country rows from fetch_locations.
+    """
+    present = {(row.get("id") or "").split("-")[0].upper() for row in stats}
+    regions = {}
+    for alpha2 in sorted(present & REGION_CENTROIDS.keys()):
+        time.sleep(REGION_REQUEST_GAP)
+        table = REGION_CENTROIDS[alpha2]
+        placed, unknown = {}, set()
+        for row in fetch_locations(site, token, start, timeout, alpha2):
+            name = (row.get("name") or "").strip()
+            count = int(row.get("count") or 0)
+            if count <= 0:
+                continue
+            if name not in table:
+                if name:
+                    unknown.add(name)
+                continue
+            entry = placed.setdefault(name, {"count": 0, "lonlat": table[name]})
+            entry["count"] += count
+        if unknown:
+            print(f"WARNING: no centroid for {alpha2} region(s): {sorted(unknown)}",
+                  file=sys.stderr)
+        if placed:
+            regions[alpha2] = placed
+    return regions
+
+
+def merge_regions(path, regions):
+    """Take the per-region maximum against previously committed region counts.
+
+    The same floor as merge_with_existing, applied per (country, region), so a
+    region's count never shrinks when GoatCounter ages data out.
+
+    Args:
+        path: Existing output JSON to merge against; missing is fine.
+        regions: Freshly fetched output of fetch_regions.
+    """
+    try:
+        prev = json.loads(path.read_text()).get("regions") or {}
+    except (FileNotFoundError, json.JSONDecodeError, OSError):
+        prev = {}
+    merged = {}
+    for alpha2 in sorted(prev.keys() | regions.keys()):
+        old, new = prev.get(alpha2) or {}, regions.get(alpha2) or {}
+        out = {}
+        for name in sorted(old.keys() | new.keys()):
+            count = max((old.get(name) or {}).get("count", 0),
+                        (new.get(name) or {}).get("count", 0))
+            lonlat = (new.get(name) or old.get(name))["lonlat"]
+            out[name] = {"count": count, "lonlat": lonlat}
+        merged[alpha2] = out
+    return merged
 
 
 def merge_with_existing(path, counts, names):
@@ -238,6 +349,8 @@ def main():
         print(f"WARNING: {len(unmatched)} unrecognised location id(s): {unmatched}",
               file=sys.stderr)
 
+    regions = merge_regions(
+        args.out, fetch_regions(args.site, args.token, args.start, args.timeout, stats))
     counts, names = merge_with_existing(args.out, counts, names)
     doc = {
         "updated": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -247,10 +360,16 @@ def main():
         # Locations with no joinable map feature (e.g. Kosovo). Kept so the page
         # can still account for them rather than under-reporting the total.
         "unmatched": dict(sorted(unmatched.items())),
+        # Per-region counts with map positions, keyed by country alpha-2. Each
+        # country's region counts can sum to less than its total; the page draws
+        # the remainder at the country's centre.
+        "regions": regions,
     }
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(doc, indent=2) + "\n")
-    print(f"Wrote {args.out}: {doc['total']} visitors across {len(counts)} countries")
+    n_regions = sum(len(r) for r in regions.values())
+    print(f"Wrote {args.out}: {doc['total']} visitors across {len(counts)} countries"
+          f" and {n_regions} region(s)")
 
 
 if __name__ == "__main__":

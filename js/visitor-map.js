@@ -1,8 +1,9 @@
-// World choropleth of site visitors by country.
+// World map of site visitors: a dot per US state, and a dot per country elsewhere.
 //
-// Data comes from data/visitors.json, refreshed by .github/workflows/visitor-map.yml
-// and keyed by ISO 3166-1 numeric codes so it joins directly to the world-atlas
-// TopoJSON feature ids. Everything (d3, topojson, the 105KB map, the counts) is
+// Data comes from data/visitors.json, refreshed by .github/workflows/visitor-map.yml.
+// Country counts are keyed by ISO 3166-1 numeric codes so they join directly to the
+// world-atlas TopoJSON feature ids; region counts carry their own [lon, lat].
+// Everything (d3, topojson, the 280KB map, the counts) is
 // fetched only once the widget scrolls into view, so the landing page above it
 // pays nothing for this.
 
@@ -13,11 +14,15 @@
   var ASSETS = {
     d3: "js/vendor/d3.v7.min.js",
     topojson: "js/vendor/topojson-client.v3.min.js",
-    world: "data/world-countries-110m.json",
+    world: "data/world-countries-50m.json",
     visitors: "data/visitors.json",
   };
-  // Fill for countries with no recorded visits, against the dark background.
-  var EMPTY_FILL = "#20262b";
+  var LAND_FILL = "#34434f";
+  var OCEAN_FILL = "#122029";  // keep in step with .visitors-svg background in css/style.css
+  var DOT_FILL = "#f2b45a";
+  // Countries that data/visitors.json can break down by region, numeric code to
+  // the alpha-2 key used under "regions".
+  var ALPHA2_OF = { "840": "US" };
 
   var mount = document.querySelector(MOUNT);
   if (!mount) return;
@@ -36,9 +41,22 @@
     mount.innerHTML = '<p class="visitors-status">' + msg + "</p>";
   }
 
+  // Centre of a country's largest polygon, so a dot lands on the mainland and
+  // not somewhere between it and overseas territories (France, Norway, the US).
+  function mainCentroid(path, feature) {
+    var g = feature.geometry;
+    if (g.type !== "MultiPolygon") return path.centroid(feature);
+    var best = g.coordinates.reduce(function (a, b) {
+      return d3.geoArea({ type: "Polygon", coordinates: b }) >
+        d3.geoArea({ type: "Polygon", coordinates: a }) ? b : a;
+    });
+    return path.centroid({ type: "Polygon", coordinates: best });
+  }
+
   function render(world, data) {
     var counts = data.countries || {};
     var names = data.names || {};
+    var regions = data.regions || {};
     var values = Object.keys(counts).map(function (k) { return counts[k]; });
 
     if (!values.length) {
@@ -47,46 +65,69 @@
     }
 
     var features = topojson.feature(world, world.objects.countries).features;
-    var width = 320, height = 170;
+    var land = topojson.feature(world, world.objects.land);
+    var width = 640, height = 333;
 
     var svg = d3.select(mount).html("").append("svg")
       .attr("viewBox", "0 0 " + width + " " + height)
       .attr("preserveAspectRatio", "xMidYMid meet")
       .attr("class", "visitors-svg")
       .attr("role", "img")
-      .attr("aria-label", "World map shading countries by number of site visitors");
+      .attr("aria-label", "World map with a dot for each US state and each country that site visitors came from, sized by visits");
 
-    var projection = d3.geoNaturalEarth1().fitSize([width, height], { type: "Sphere" });
+    var projection = d3.geoNaturalEarth1().fitExtent([[8, 8], [width - 8, height - 8]], { type: "Sphere" });
     var path = d3.geoPath(projection);
 
-    // Counts are heavily skewed toward one or two countries, so a linear ramp
-    // would flatten everything else to the same shade. Sqrt keeps the long tail
-    // distinguishable without over-stating small counts the way log would.
-    var color = d3.scaleSequentialSqrt()
-      .domain([0, d3.max(values)])
-      .interpolator(d3.interpolateRgb("#2b4250", "#9ccbe6"));
+    svg.append("path").datum(d3.geoGraticule10()).attr("d", path)
+      .attr("fill", "none").attr("stroke", "rgba(255,255,255,0.05)").attr("stroke-width", 0.6);
+    // One merged land shape, so no borders or seams show between countries.
+    svg.append("path").datum(land).attr("d", path).attr("fill", LAND_FILL);
 
-    svg.append("g").selectAll("path")
-      .data(features)
-      .join("path")
-      .attr("d", path)
-      .attr("fill", function (f) {
-        var n = counts[f.id];
-        return n ? color(n) : EMPTY_FILL;
-      })
-      .attr("stroke", "rgba(255,255,255,0.12)")
-      .attr("stroke-width", 0.3)
+    // One dot per placed region, then one per country for whatever its regions
+    // do not cover (every visit outside the US, and US visits with no state).
+    var dots = [];
+    Object.keys(regions).forEach(function (alpha2) {
+      Object.keys(regions[alpha2]).forEach(function (name) {
+        var r = regions[alpha2][name];
+        dots.push({ label: name, count: r.count, xy: projection(r.lonlat), alpha2: alpha2 });
+      });
+    });
+    var placedByCountry = {};
+    dots.forEach(function (d) {
+      placedByCountry[d.alpha2] = (placedByCountry[d.alpha2] || 0) + d.count;
+    });
+    features.forEach(function (f) {
+      var n = counts[f.id];
+      if (!n) return;
+      var alpha2 = regions[ALPHA2_OF[f.id]] ? ALPHA2_OF[f.id] : null;
+      var rest = n - (alpha2 ? placedByCountry[alpha2] || 0 : 0);
+      if (rest <= 0) return;
+      var label = names[f.id] || (f.properties && f.properties.name) || "";
+      if (alpha2) label += " (region unknown)";
+      dots.push({ label: label, count: rest, xy: mainCentroid(path, f) });
+    });
+
+    // Areas, not radii, track counts, so a sqrt scale. Small counts get a floor
+    // so a single visit is still visible at the column's width.
+    var radius = d3.scaleSqrt()
+      .domain([0, d3.max(dots, function (d) { return d.count; })])
+      .range([0, 16]);
+
+    svg.append("g").selectAll("circle")
+      .data(dots.sort(function (a, b) { return b.count - a.count; }))
+      .join("circle")
+      .attr("cx", function (d) { return d.xy[0]; })
+      .attr("cy", function (d) { return d.xy[1]; })
+      .attr("r", function (d) { return Math.max(4, radius(d.count)); })
+      .attr("fill", DOT_FILL).attr("fill-opacity", 0.75)
+      .attr("stroke", OCEAN_FILL).attr("stroke-width", 0.8)
       .append("title")
-      .text(function (f) {
-        var n = counts[f.id];
-        var label = names[f.id] || (f.properties && f.properties.name) || "";
-        return n ? label + ": " + n + (n === 1 ? " visitor" : " visitors") : label;
+      .text(function (d) {
+        return d.label + ": " + d.count + (d.count === 1 ? " visitor" : " visitors");
       });
 
-    // Counts stay true to the data even though a few countries have no polygon
-    // at this map resolution (Singapore, Hong Kong, Malta, Bahrain, Macao,
-    // Mauritius) or no joinable code at all (Kosovo). Those visits are included
-    // in the caption totals but are not drawn.
+    // Visits with no joinable code at all (Kosovo) have no dot but stay in the
+    // caption totals.
     var total = data.total || values.reduce(function (a, b) { return a + b; }, 0);
     var nCountries = values.length + Object.keys(data.unmatched || {}).length;
     var caption = total.toLocaleString("en-US") + (total === 1 ? " visit" : " visits") +

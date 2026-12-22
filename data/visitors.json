@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-22T13:59:18Z",
+  "updated": "2026-12-22T14:43:15Z",
   "total": 398,
   "countries": {
     "012": 1,
@@ -35,5 +35,128 @@
     "840": "United States",
     "887": "Yemen"
   },
-  "unmatched": {}
+  "unmatched": {},
+  "regions": {
+    "US": {
+      "Arizona": {
+        "count": 6,
+        "lonlat": [
+          -111.7,
+          34.3
+        ]
+      },
+      "California": {
+        "count": 5,
+        "lonlat": [
+          -119.4,
+          37.2
+        ]
+      },
+      "Colorado": {
+        "count": 1,
+        "lonlat": [
+          -105.5,
+          39.0
+        ]
+      },
+      "Florida": {
+        "count": 1,
+        "lonlat": [
+          -81.7,
+          28.6
+        ]
+      },
+      "Georgia": {
+        "count": 4,
+        "lonlat": [
+          -83.4,
+          32.7
+        ]
+      },
+      "Hawaii": {
+        "count": 13,
+        "lonlat": [
+          -157.5,
+          20.8
+        ]
+      },
+      "Illinois": {
+        "count": 10,
+        "lonlat": [
+          -89.2,
+          40.0
+        ]
+      },
+      "Indiana": {
+        "count": 1,
+        "lonlat": [
+          -86.3,
+          39.9
+        ]
+      },
+      "Maine": {
+        "count": 2,
+        "lonlat": [
+          -69.2,
+          45.4
+        ]
+      },
+      "Massachusetts": {
+        "count": 2,
+        "lonlat": [
+          -71.8,
+          42.3
+        ]
+      },
+      "Minnesota": {
+        "count": 5,
+        "lonlat": [
+          -94.3,
+          46.3
+        ]
+      },
+      "New Hampshire": {
+        "count": 1,
+        "lonlat": [
+          -71.6,
+          43.7
+        ]
+      },
+      "New York": {
+        "count": 5,
+        "lonlat": [
+          -75.5,
+          42.9
+        ]
+      },
+      "Texas": {
+        "count": 9,
+        "lonlat": [
+          -99.3,
+          31.5
+        ]
+      },
+      "Virginia": {
+        "count": 9,
+        "lonlat": [
+          -78.8,
+          37.5
+        ]
+      },
+      "Washington": {
+        "count": 290,
+        "lonlat": [
+          -120.5,
+          47.4
+        ]
+      },
+      "Wisconsin": {
+        "count": 5,
+        "lonlat": [
+          -89.8,
+          44.6
+        ]
+      }
+    }
+  }
 }

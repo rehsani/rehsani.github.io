@@ -363,7 +363,7 @@ html:not(.js-nav) .top-bar .nav-links .dropdown-toggle:focus-visible + .dropdown
   display: block;
   width: 100%;
   height: auto;
-  background: #141a1f;
+  background: #122029;  /* ocean; keep in step with OCEAN_FILL in js/visitor-map.js */
   border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 6px;
 }
