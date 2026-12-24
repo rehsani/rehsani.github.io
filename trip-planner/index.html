@@ -1,9 +1,24 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Road Trip Planner</title>
+<title>Road Trip Planner: Daylight, Weather, and Toll-Free Routes</title>
+<meta name="description" content="Plan a US road trip on a map: toll-free routes, where you will drive in daylight or dark, hourly weather along the road, local arrival times, and Costco stops.">
+<link rel="canonical" href="https://rehsani.github.io/trip-planner/index.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Road Trip Planner: Daylight, Weather, and Toll-Free Routes">
+<meta property="og:description" content="Plan a US road trip on a map: toll-free routes, where you will drive in daylight or dark, hourly weather along the road, local arrival times, and Costco stops.">
+<meta property="og:url" content="https://rehsani.github.io/trip-planner/index.html">
+<meta property="og:image" content="https://rehsani.github.io/images/trip-planner-overview.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Road Trip Planner: Daylight, Weather, and Toll-Free Routes">
+<meta name="twitter:description" content="Plan a US road trip on a map: toll-free routes, where you will drive in daylight or dark, hourly weather along the road, local arrival times, and Costco stops.">
+<meta name="twitter:image" content="https://rehsani.github.io/images/trip-planner-overview.png">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="icon" href="../images/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="../images/icon-192.png">
+<link rel="alternate" type="application/rss+xml" title="Reza Ehsani: Blog" href="../feed.xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
@@ -132,6 +147,8 @@ html, body, #map { margin: 0; height: 100%; background: #000; }
     </ul>
   </nav>
 </header>
+<!-- The map fills the window, so the heading is for screen readers and search engines. -->
+<h1 class="visually-hidden">Road Trip Planner</h1>
 <div id="map"></div>
 <script>
 // Trip planner: stops in order, each with an optional departure. A stop with "leave" checked is

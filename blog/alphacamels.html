@@ -9,6 +9,7 @@
 
   <!-- Open Graph for rich previews -->
   <meta property="og:type" content="article">
+  <meta property="article:published_time" content="2026-06-30">
   <meta property="og:title" content="An open dataset of dynamic AlphaEarth embeddings for 671 US basins — Reza Ehsani">
   <meta property="og:description" content="Publishing the per-year AlphaEarth Foundations basin-mean embeddings for the CAMELS-US 671 basins, with a small Python package to grab spatial embeddings on demand.">
   <meta property="og:url" content="https://rehsani.github.io/blog/alphacamels.html">
@@ -34,6 +35,33 @@
     .blog-article code { color: #cfe5f0; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.9rem; }
     .blog-article pre code { display: block; line-height: 1.5; }
   </style>
+  <link rel="icon" href="../favicon.ico" sizes="48x48">
+  <link rel="icon" href="../images/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="../images/icon-192.png">
+  <link rel="alternate" type="application/rss+xml" title="Reza Ehsani: Blog" href="../feed.xml">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "An open dataset of dynamic AlphaEarth embeddings for the 671 CAMELS-US basins",
+    "description": "Publishing the per-year AlphaEarth Foundations basin-mean embeddings for the CAMELS-US 671 basins, with a small Python package to grab spatial embeddings on demand.",
+    "image": "https://rehsani.github.io/images/cover.png",
+    "datePublished": "2026-06-30",
+    "author": [
+      {
+        "@type": "Person",
+        "@id": "https://rehsani.github.io/#person",
+        "name": "Reza Ehsani",
+        "url": "https://rehsani.github.io/"
+      },
+      {
+        "@type": "Person",
+        "name": "Hoshin V. Gupta"
+      }
+    ],
+    "mainEntityOfPage": "https://rehsani.github.io/blog/alphacamels.html"
+  }
+  </script>
 </head>
 <body>
   <header class="top-bar">
@@ -61,7 +89,7 @@
   <main class="blog-article">
     <p><a href="../blog.html" class="back">← Back to all posts</a></p>
     <h1>An open dataset of dynamic AlphaEarth embeddings for the 671 CAMELS-US basins</h1>
-    <div class="meta">June 2026 · with Hoshin V. Gupta · 6-min read</div>
+    <div class="meta">By <a href="../index.html#about">Reza Ehsani</a>, with Hoshin V. Gupta · <time datetime="2026-06-30">June 30, 2026</time> · 6-min read</div>
 
     <p>Foundation models for the Earth have started landing as open assets. <a href="https://deepmind.google/discover/blog/alphaearth-foundations-helps-map-our-planet-in-unprecedented-detail/" target="_blank">AlphaEarth Foundations</a>, from Google DeepMind, ships a 64-dimensional per-pixel embedding of the planet at roughly 10-metre resolution, refreshed annually since 2017. It's the kind of asset that quietly rewrites what counts as a "basin attribute" in hydrology.</p>
 
@@ -103,6 +131,13 @@ spatial = get_basin_embedding_grid("06614800", years=[2020])
     </ul>
 
     <p>If you build something with this, send me a note via the contact link in the header. I'd love to see where it ends up.</p>
+    <nav class="related" aria-labelledby="related-heading">
+      <h2 id="related-heading">Related posts</h2>
+      <ul>
+        <li><a href="urmia.html">An open-source tool for watching lakes from space</a><br>Measuring any lake from free satellite images, and what they show about Lake Urmia.</li>
+        <li><a href="agentpair.html">Two agents are better than one</a><br>Pairing a coding agent with a reviewer, tested on 20 tasks against one agent alone.</li>
+      </ul>
+    </nav>
   </main>
 </body>
 </html>
