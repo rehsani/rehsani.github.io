@@ -31,11 +31,13 @@
   <style>
     .blog-index { max-width: 820px; margin: 0 auto; padding: 3rem 1.5rem 4rem; box-sizing: border-box; }
     .blog-index h1 { font-size: 1.75rem; font-weight: 700; color: #fff; margin: 0 0 2rem; }
+    .blog-index h2 { font-size: 1.2rem; font-weight: 600; color: #7eb8da; margin: 2.5rem 0 1.25rem; }
     .blog-index .post-list { list-style: none; margin: 0; padding: 0; }
     .blog-index .post-list li { margin: 0 0 1.5rem; padding: 0; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 1.5rem; }
     .blog-index .post-list li:last-child { border-bottom: none; padding-bottom: 0; }
     .blog-index .post-list a { color: #fff; text-decoration: none; font-weight: 600; font-size: 1.1rem; }
     .blog-index .post-list a:hover { text-decoration: underline; color: #7eb8da; }
+    .blog-index .post-summary { color: rgba(255,255,255,0.8); font-size: 0.95rem; line-height: 1.5; margin: 0.35rem 0 0; }
     .blog-index .post-date { color: rgba(255,255,255,0.55); font-size: 0.9rem; margin-top: 0.35rem; }
     .blog-index .back { display: inline-block; margin-bottom: 2rem; color: rgba(255,255,255,0.7); text-decoration: none; font-size: 0.95rem; }
     .blog-index .back:hover { color: #7eb8da; text-decoration: underline; }
@@ -67,47 +69,54 @@
   <main class="blog-index">
     <p><a href="index.html" class="back">← Back to home</a></p>
     <h1>Blog</h1>
+    <h2>Personal finance</h2>
     <ul class="post-list">
       <li>
-        <a href="blog-santa-rally.html">Is the Santa Claus rally real?</a>
+        <a href="blog/santa-rally.html">Is the Santa Claus rally real?</a>
+        <p class="post-summary">Every holiday window in the S&amp;P 500 since 1928, and whether the rally is fading.</p>
         <div class="post-date">December 2026</div>
       </li>
-
       <li>
-        <a href="blog-trip-planner.html">Racing the sunset: the tool I built for our coast-to-coast drive</a>
-        <div class="post-date">December 2026</div>
-      </li>
-
-      <li>
-        <a href="blog-agentpair.html">Two agents are better than one</a>
-        <div class="post-date">September 2026</div>
-      </li>
-
-      <li>
-        <a href="blog-tax-map.html">What taxes do you actually pay?</a>
+        <a href="blog/tax-map.html">What taxes do you actually pay?</a>
+        <p class="post-summary">Federal, state, sales, and property tax explained, with a map to estimate your own.</p>
         <div class="post-date">July 2026</div>
       </li>
-
       <li>
-        <a href="blog-urmia.html">An open-source tool for watching lakes from space</a>
+        <a href="blog/timing.html">Does market timing matter?</a>
+        <p class="post-summary">Four investors, the same money, 30 years. Only their timing differs.</p>
+        <div class="post-date">February 2026</div>
+      </li>
+      <li>
+        <a href="blog/401k.html">What if you had maxed your 401(k) every year?</a>
+        <p class="post-summary">A backtest of maxing out your contributions, in stocks and in bonds.</p>
+        <div class="post-date">February 2026</div>
+      </li>
+    </ul>
+    <h2>Water and Earth data</h2>
+    <ul class="post-list">
+      <li>
+        <a href="blog/urmia.html">An open-source tool for watching lakes from space</a>
+        <p class="post-summary">Measuring any lake from free satellite images, and what they show about Lake Urmia.</p>
         <div class="post-date">July 2026</div>
       </li>
-
       <li>
-        <a href="blog-alphacamels.html">An open dataset of dynamic AlphaEarth embeddings for the 671 CAMELS-US basins</a>
+        <a href="blog/alphacamels.html">An open dataset of dynamic AlphaEarth embeddings for the 671 CAMELS-US basins</a>
+        <p class="post-summary">Yearly satellite embeddings for 671 US basins, with a small Python package.</p>
         <div class="post-date">June 2026</div>
       </li>
-
+    </ul>
+    <h2>AI and tools</h2>
+    <ul class="post-list">
       <li>
-        <a href="blog-timing.html">Does market timing matter?</a>
-        <div class="post-date">February 2025</div>
+        <a href="blog/trip-planner.html">Racing the sunset: the tool I built for our coast-to-coast drive</a>
+        <p class="post-summary">A free road trip planner that shows daylight, weather, and local time along the way.</p>
+        <div class="post-date">December 2026</div>
       </li>
-
       <li>
-        <a href="blog-401k.html">What if you had maxed your 401(k) every year?</a>
-        <div class="post-date">February 2025</div>
+        <a href="blog/agentpair.html">Two agents are better than one</a>
+        <p class="post-summary">Pairing a coding agent with a reviewer, tested on 20 tasks against one agent alone.</p>
+        <div class="post-date">September 2026</div>
       </li>
-
     </ul>
   </main>
 </body>
