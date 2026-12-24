@@ -278,6 +278,19 @@ const tripLegs = () => trip.stops.flatMap((s, i) => s.drive && s.depart && trip.
 const nextDay = ymd => { const d = new Date(ymd.slice(0, 10) + 'T00:00Z'); d.setUTCDate(d.getUTCDate() + 1); return d.toISOString().slice(0, 10); };
 const tomorrow = () => { const d = new Date(); d.setDate(d.getDate() + 1);
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+// A saved trip whose last departure was over a day ago has no forecast left. Move every departure
+// by the same number of days, so the first one is tomorrow. Returns whether the dates moved.
+function movePastTrip() {
+  const departs = trip.stops.filter((s, i) => s.drive && s.depart && trip.stops[i + 1]).map(s => s.depart).sort();
+  if (!departs.length || !(Date.parse(departs[departs.length - 1]) < Date.now() - 864e5)) return false;
+  const utcDay = ymd => Date.parse(ymd.slice(0, 10) + 'T00:00Z');
+  const shift = utcDay(tomorrow()) - utcDay(departs[0]);
+  trip.stops.forEach(s => {
+    if (s.depart) s.depart = new Date(utcDay(s.depart) + shift).toISOString().slice(0, 10) + s.depart.slice(10);
+  });
+  return true;
+}
+const datesMoved = movePastTrip();
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 
 // --- Map ---
@@ -961,6 +974,7 @@ function drawPanel() {
     row.querySelector('.depart').onchange = e => {
       if (!e.target.value) return;
       s.depart = e.target.value;
+      setStatus('dates', '');
       save(); drawRoutes();
       row.querySelector('.tz').textContent = departZone(i);
       clearTimeout(wxTimer); wxTimer = setTimeout(fetchWeatherMissing, 1500);  // new day, new forecast window
@@ -1002,6 +1016,7 @@ function update(persist = true) {
   fetchWeatherMissing();
 }
 update(false);
+if (datesMoved) setStatus('dates', 'Your saved trip was in the past, so its dates now start tomorrow.');
 </script>
 </body>
 </html>
