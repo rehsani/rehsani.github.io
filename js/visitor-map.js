@@ -17,8 +17,7 @@
     world: "data/world-countries-50m.json",
     visitors: "data/visitors.json",
   };
-  var LAND_FILL = "#34434f";
-  var OCEAN_FILL = "#122029";  // keep in step with .visitors-svg background in css/style.css
+  var LAND_FILL = "#2b4252";
   var DOT_FILL = "#f2b45a";
   // Countries that data/visitors.json can break down by region, numeric code to
   // the alpha-2 key used under "regions".
@@ -115,20 +114,38 @@
     });
 
     // Areas, not radii, track counts, so a sqrt scale. Small counts get a floor
-    // so a single visit is still visible at the column's width.
+    // so a single visit is still visible on a phone.
     var radius = d3.scaleSqrt()
       .domain([0, d3.max(dots, function (d) { return d.count; })])
-      .range([0, 16]);
+      .range([0, 11]);
+    function dotRadius(d) { return Math.max(2.2, radius(d.count)); }
 
-    svg.append("g").selectAll("circle")
+    // Bigger dots are more see-through, so the map shows under them; small ones stay bright.
+    var coreOpacity = d3.scaleLinear().domain([2.2, 11]).range([0.8, 0.45]).clamp(true);
+
+    // Each dot is a core inside a soft glow, like a city light at night. The glow
+    // is empty behind the core (38% = 1 / 2.6), or the two would add up to a solid disc.
+    var glow = svg.append("defs").append("radialGradient").attr("id", "visitor-glow");
+    glow.append("stop").attr("offset", "38%").attr("stop-color", DOT_FILL).attr("stop-opacity", 0);
+    glow.append("stop").attr("offset", "38%").attr("stop-color", DOT_FILL).attr("stop-opacity", 0.3);
+    glow.append("stop").attr("offset", "100%").attr("stop-color", DOT_FILL).attr("stop-opacity", 0);
+
+    var dot = svg.append("g").selectAll("g")
       .data(dots.sort(function (a, b) { return b.count - a.count; }))
-      .join("circle")
+      .join("g")
+      .attr("class", "visitor-dot")
+      .style("--delay", function (d, i) { return (i * 0.05).toFixed(2) + "s"; });
+    dot.append("circle")
       .attr("cx", function (d) { return d.xy[0]; })
       .attr("cy", function (d) { return d.xy[1]; })
-      .attr("r", function (d) { return Math.max(4, radius(d.count)); })
-      .attr("fill", DOT_FILL).attr("fill-opacity", 0.75)
-      .attr("stroke", OCEAN_FILL).attr("stroke-width", 0.8)
-      .append("title")
+      .attr("r", function (d) { return dotRadius(d) * 2.6; })
+      .attr("fill", "url(#visitor-glow)");
+    dot.append("circle")
+      .attr("cx", function (d) { return d.xy[0]; })
+      .attr("cy", function (d) { return d.xy[1]; })
+      .attr("r", dotRadius)
+      .attr("fill", DOT_FILL).attr("fill-opacity", function (d) { return coreOpacity(dotRadius(d)); });
+    dot.append("title")
       .text(function (d) {
         return d.label + ": " + d.count + (d.count === 1 ? " visitor" : " visitors");
       });
@@ -140,6 +157,21 @@
     var caption = total.toLocaleString("en-US") + (total === 1 ? " visit" : " visits") +
       " from " + nCountries + (nCountries === 1 ? " country" : " countries");
     d3.select(mount).append("p").attr("class", "visitors-caption").text(caption);
+    lightUpWhenSeen();
+  }
+
+  // The map loads a little before it is on screen, so the dots wait for this.
+  function lightUpWhenSeen() {
+    if (!("IntersectionObserver" in window)) {
+      mount.classList.add("is-lit");
+      return;
+    }
+    var seen = new IntersectionObserver(function (entries) {
+      if (!entries.some(function (e) { return e.isIntersecting; })) return;
+      seen.disconnect();
+      mount.classList.add("is-lit");
+    }, { threshold: 0.35 });
+    seen.observe(mount);
   }
 
   function start() {

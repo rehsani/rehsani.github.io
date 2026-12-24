@@ -35,7 +35,9 @@ finance.
 
 1. Copy a recent file in `blog/` and update its title, description, canonical and share tags, byline date, structured data (`application/ld+json`), and related posts.
 2. List it in `blog.html`, under "Latest posts" in `index.html`, in `feed.xml`, and in `sitemap.xml`.
-3. Change `lastmod` in the sitemap only for pages whose content changed.
+3. Keep the card on `blog.html` even with the others: title up to 56 characters, summary 60 to 75 characters, and a 960x600 picture at `images/thumb-<name>.webp`. The card title can be shorter than the title of the post itself.
+   The latest post at the top of `blog.html` and the posts on `index.html` get one line each: title up to 30 characters, summary up to 45. They use a 1344x756 picture at `images/home-<name>.webp`.
+4. Change `lastmod` in the sitemap only for pages whose content changed.
 
 ## Local preview
 
