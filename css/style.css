@@ -277,8 +277,7 @@ html:not(.js-nav) .top-bar .nav-links .dropdown-toggle:focus-visible + .dropdown
   box-sizing: border-box;
 }
 
-/* The photo, on its own layer so js/home-scroll.js can move it: --pass runs from
-   0 to 1 while the section crosses the screen. */
+/* The photo. */
 #about::before {
   content: '';
   position: absolute;
@@ -288,8 +287,6 @@ html:not(.js-nav) .top-bar .nav-links .dropdown-toggle:focus-visible + .dropdown
     url('../images/about-bg.webp') type('image/webp'),
     url('../images/about-bg.png') type('image/png')
   );
-  transform: scale(calc(1 + var(--pass, 0) * 0.12));
-  transform-origin: 30% 60%;
 }
 
 /* Fades the photo into the dark sections above and below. */
@@ -728,10 +725,6 @@ html:not(.js-nav) .top-bar .nav-links .dropdown-toggle:focus-visible + .dropdown
 .scene-steps button::after { background: #fff; transform: scaleX(var(--progress, 0)); transform-origin: left; }
 .is-pinned .latest-all { position: absolute; z-index: 2; right: 5vw; bottom: 1.25rem; padding: 0.5rem 1.25rem; }
 
-/* About box fade-in; the classes are only added when motion is welcome. */
-.about-inner.will-reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.7s ease, transform 0.7s ease; }
-.about-inner.will-reveal.is-revealed { opacity: 1; transform: none; }
-
 /* Kept for screen readers and search engines, not shown on screen. */
 .visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
 
@@ -743,13 +736,18 @@ html:not(.js-nav) .top-bar .nav-links .dropdown-toggle:focus-visible + .dropdown
 .about-stage { display: none; }
 #about.is-zoom {
   --text-top: max(calc(50vh + var(--bar-h) / 2 - var(--text-h) / 2), calc(var(--bar-h) + 0.5rem));
-  --text-top: max(calc(50svh + var(--bar-h) / 2 - var(--text-h) / 2), calc(var(--bar-h) + 0.5rem));
   --extra: max(0px, calc(var(--text-top) + var(--text-h) + 0.5rem - 100vh));
-  --extra: max(0px, calc(var(--text-top) + var(--text-h) + 0.5rem - 100svh));
   display: block;
   height: calc(100vh + var(--read-at) + 40vh + var(--extra));
   padding: 0;
   overflow: visible;
+}
+/* svh is the screen with a phone's address bar showing, the least room the text can have. */
+@supports (height: 1svh) {
+  #about.is-zoom {
+    --text-top: max(calc(50svh + var(--bar-h) / 2 - var(--text-h) / 2), calc(var(--bar-h) + 0.5rem));
+    --extra: max(0px, calc(var(--text-top) + var(--text-h) + 0.5rem - 100svh));
+  }
 }
 #about.is-zoom::before, #about.is-zoom::after { content: none; }
 .is-zoom .about-stage { display: block; position: sticky; top: 0; height: 100vh; overflow: hidden; }
@@ -762,4 +760,4 @@ html:not(.js-nav) .top-bar .nav-links .dropdown-toggle:focus-visible + .dropdown
 .about-storm::after { background: #0d0d0d; opacity: var(--dark, 0.5); }
 .about-stage::after { background: linear-gradient(to bottom, #0d0d0d 0%, rgba(13,13,13,0.55) 12%, transparent 28%, transparent 66%, rgba(13,13,13,0.55) 86%, #0d0d0d 100%); opacity: var(--edges, 1); }
 /* The bottom margin makes the text leave together with the photo. */
-#about.is-zoom .about-inner { position: sticky; top: var(--text-top); width: min(860px, 100% - 2rem); margin: calc(var(--text-top) - 100vh) auto calc(100vh + var(--extra) - var(--text-top) - var(--text-h)); padding: 1.5rem 1rem; background: none; text-shadow: 0 1px 12px rgba(0,0,0,0.8); transform-origin: 0 0; }
+#about.is-zoom .about-inner { position: sticky; top: var(--text-top); width: min(860px, 100% - 2rem); margin: calc(var(--text-top) - 100vh) auto calc(100vh + var(--extra) - var(--text-top) - var(--text-h)); padding: 1.5rem 1rem; outline: none; background: none; text-shadow: 0 1px 12px rgba(0,0,0,0.8); transform-origin: 0 0; }

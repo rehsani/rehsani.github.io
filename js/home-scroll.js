@@ -188,6 +188,27 @@
     return top + (ZOOM_SCREENS + 0.05) * stage.clientHeight;
   }
 
+  /** Start at the About text. The browser scrolls to the section itself while loading, so
+      go again once loaded, unless the visitor has moved by then. */
+  function openAtAboutText() {
+    var moved = false;
+    function go() {
+      if (!moved) window.scrollTo({ top: aboutTextTop(), behavior: 'instant' });
+    }
+    ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(function (type) {
+      window.addEventListener(type, function () { moved = true; }, { once: true, passive: true });
+    });
+    // Without the glide, which would carry on after go() and end short of the text.
+    document.documentElement.style.scrollBehavior = 'auto';
+    go();
+    window.addEventListener('load', function () {
+      setTimeout(function () {
+        go();
+        document.documentElement.style.scrollBehavior = '';
+      }, 50);
+    });
+  }
+
   function queueUpdate() {
     if (queued) return;
     queued = true;
@@ -226,14 +247,17 @@
   // scene on the way. Near sections keep the smooth scroll.
   document.addEventListener('click', function (event) {
     var link = event.target.closest('a[href^="#"]');
-    if (!link) return;
+    if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     var id = link.getAttribute('href').slice(1);
     var target = id && document.getElementById(id);
     var distance = target ? target.getBoundingClientRect().top : -window.scrollY;
     // About starts on the photo, so its links go on to where the text shows.
     if (target === aboutSection && aboutSection.classList.contains('is-zoom')) {
       event.preventDefault();
-      history.pushState(null, '', '#about');
+      if (window.location.hash !== '#about') history.pushState(null, '', '#about');
+      // Tab and screen readers go on from the text, as they do after a normal link.
+      aboutText.tabIndex = -1;
+      aboutText.focus({ preventScroll: true });
       var near = Math.abs(distance) < window.innerHeight * 1.5;
       window.scrollTo({ top: aboutTextTop(), behavior: near ? 'smooth' : 'instant' });
       return;
@@ -249,11 +273,8 @@
   // page taller, so go to the section again, without the glide.
   var arrival = window.location.hash && document.getElementById(window.location.hash.slice(1));
   if (arrival === aboutSection) {
-    // The browser scrolls to the section itself while loading, so go to the text after that.
-    window.addEventListener('load', function () {
-      setTimeout(function () {
-        window.scrollTo({ top: aboutTextTop(), behavior: 'instant' });
-      }, 0);
-    });
+    // After a reload or the back button, the browser returns to where the visitor was.
+    var visit = performance.getEntriesByType('navigation')[0];
+    if (!visit || visit.type === 'navigate') openAtAboutText();
   } else if (arrival) arrival.scrollIntoView({ behavior: 'instant' });
 })();
