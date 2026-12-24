@@ -532,17 +532,6 @@ html:not(.js-nav) .top-bar .nav-links .dropdown-toggle:focus-visible + .dropdown
   font-size: 1.05rem;
 }
 
-#contact .contact-error {
-  margin: -0.5rem 0 1rem;
-  padding: 0.5rem 0.75rem;
-  font-size: 0.9rem;
-  color: #ffcccc;
-  font-weight: 500;
-  background: rgba(255, 100, 100, 0.25);
-  border-radius: 6px;
-  border-left: 3px solid #ff8080;
-}
-
 #contact .contact-form[hidden] {
   display: none;
 }
