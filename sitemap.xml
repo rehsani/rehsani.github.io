@@ -2,74 +2,50 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://rehsani.github.io/</loc>
-    <lastmod>2026-07-22</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
+    <lastmod>2026-12-24</lastmod>
   </url>
   <url>
     <loc>https://rehsani.github.io/blog.html</loc>
     <lastmod>2026-12-24</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://rehsani.github.io/blog/santa-rally.html</loc>
     <lastmod>2026-12-24</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://rehsani.github.io/blog/trip-planner.html</loc>
-    <lastmod>2026-12-09</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://rehsani.github.io/trip-planner/index.html</loc>
-    <lastmod>2026-12-09</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <lastmod>2026-12-24</lastmod>
   </url>
   <url>
     <loc>https://rehsani.github.io/blog/agentpair.html</loc>
-    <lastmod>2026-12-09</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-24</lastmod>
   </url>
   <url>
     <loc>https://rehsani.github.io/blog/tax-map.html</loc>
-    <lastmod>2026-07-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://rehsani.github.io/tax-tool/index.html</loc>
-    <lastmod>2026-07-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <lastmod>2026-12-24</lastmod>
   </url>
   <url>
     <loc>https://rehsani.github.io/blog/urmia.html</loc>
-    <lastmod>2026-07-10</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-24</lastmod>
   </url>
   <url>
     <loc>https://rehsani.github.io/blog/alphacamels.html</loc>
-    <lastmod>2026-06-30</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://rehsani.github.io/blog/401k.html</loc>
-    <lastmod>2026-07-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-24</lastmod>
   </url>
   <url>
     <loc>https://rehsani.github.io/blog/timing.html</loc>
-    <lastmod>2026-07-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://rehsani.github.io/blog/401k.html</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://rehsani.github.io/tax-tool/index.html</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://rehsani.github.io/trip-planner/index.html</loc>
+    <lastmod>2026-12-24</lastmod>
   </url>
 </urlset>

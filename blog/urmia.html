@@ -9,6 +9,7 @@
 
   <!-- Open Graph for rich previews -->
   <meta property="og:type" content="article">
+  <meta property="article:published_time" content="2026-07-10">
   <meta property="og:title" content="An Open-Source Tool for Watching Lakes from Space — Reza Ehsani">
   <meta property="og:description" content="I built lake-area-gee, an open-source tool that measures any lake or reservoir from free satellite imagery. Here is what it reveals about Lake Urmia's 42-year decline.">
   <meta property="og:url" content="https://rehsani.github.io/blog/urmia.html">
@@ -33,6 +34,27 @@
     .blog-article .img-pair { display: flex; gap: 1rem; flex-wrap: wrap; }
     .blog-article .img-pair figure { flex: 1 1 300px; margin: 0.5rem 0; }
   </style>
+  <link rel="icon" href="../favicon.ico" sizes="48x48">
+  <link rel="icon" href="../images/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="../images/icon-192.png">
+  <link rel="alternate" type="application/rss+xml" title="Reza Ehsani: Blog" href="../feed.xml">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "An Open-Source Tool for Watching Lakes from Space",
+    "description": "I built lake-area-gee, an open-source tool that measures any lake or reservoir from free satellite imagery. Here is what it reveals about Lake Urmia's 42-year decline.",
+    "image": "https://rehsani.github.io/images/urmia-truecolor-2020-07.png",
+    "datePublished": "2026-07-10",
+    "author": {
+      "@type": "Person",
+      "@id": "https://rehsani.github.io/#person",
+      "name": "Reza Ehsani",
+      "url": "https://rehsani.github.io/"
+    },
+    "mainEntityOfPage": "https://rehsani.github.io/blog/urmia.html"
+  }
+  </script>
 </head>
 <body>
   <header class="top-bar">
@@ -65,6 +87,7 @@
     <p class="meta">I built <a href="https://github.com/rehsani/lake-area-gee" target="_blank">lake-area-gee</a>,
     a free tool that measures the surface area of any lake or reservoir from public satellite imagery.
     Here is what it reveals about one of the world's great salt lakes.</p>
+    <p class="byline">By <a href="../index.html#about">Reza Ehsani</a> · <time datetime="2026-07-10">July 10, 2026</time></p>
 
     <p>
       Lake Urmia, in northwest Iran, was once one of the largest salt lakes on Earth — in wet years it
@@ -198,6 +221,13 @@
       repository's method notes, and the README walks through setup from zero. If you use it for a water
       body you care about, I would love to hear about it.
     </p>
+    <nav class="related" aria-labelledby="related-heading">
+      <h2 id="related-heading">Related posts</h2>
+      <ul>
+        <li><a href="alphacamels.html">An open dataset of dynamic AlphaEarth embeddings for the 671 CAMELS-US basins</a><br>Yearly satellite embeddings for 671 US basins, with a small Python package.</li>
+        <li><a href="trip-planner.html">Racing the sunset: the tool I built for our coast-to-coast drive</a><br>A free road trip planner that shows daylight, weather, and local time along the way.</li>
+      </ul>
+    </nav>
   </article>
 </body>
 </html>

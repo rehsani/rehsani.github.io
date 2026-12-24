@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>Reza Ehsani: Blog</title>
+  <link>https://rehsani.github.io/blog.html</link>
+  <description>Posts by Reza Ehsani on personal finance backtests, satellite and water data, and building with AI. Written with data, code, and free tools.</description>
+  <language>en-us</language>
+  <atom:link href="https://rehsani.github.io/feed.xml" rel="self" type="application/rss+xml"/>
+  <item>
+    <title>Is the Santa Claus rally real?</title>
+    <link>https://rehsani.github.io/blog/santa-rally.html</link>
+    <guid>https://rehsani.github.io/blog/santa-rally.html</guid>
+    <pubDate>Thu, 24 Dec 2026 12:00:00 +0000</pubDate>
+    <description>Every holiday window in the S&amp;P 500 since 1928, and whether the rally is fading.</description>
+  </item>
+  <item>
+    <title>Racing the sunset: the tool I built for our coast-to-coast drive</title>
+    <link>https://rehsani.github.io/blog/trip-planner.html</link>
+    <guid>https://rehsani.github.io/blog/trip-planner.html</guid>
+    <pubDate>Wed, 09 Dec 2026 12:00:00 +0000</pubDate>
+    <description>A free road trip planner that shows daylight, weather, and local time along the way.</description>
+  </item>
+  <item>
+    <title>Two agents are better than one</title>
+    <link>https://rehsani.github.io/blog/agentpair.html</link>
+    <guid>https://rehsani.github.io/blog/agentpair.html</guid>
+    <pubDate>Fri, 18 Sep 2026 12:00:00 +0000</pubDate>
+    <description>Pairing a coding agent with a reviewer, tested on 20 tasks against one agent alone.</description>
+  </item>
+  <item>
+    <title>What taxes do you actually pay?</title>
+    <link>https://rehsani.github.io/blog/tax-map.html</link>
+    <guid>https://rehsani.github.io/blog/tax-map.html</guid>
+    <pubDate>Wed, 22 Jul 2026 12:00:00 +0000</pubDate>
+    <description>Federal, state, sales, and property tax explained, with a map to estimate your own.</description>
+  </item>
+  <item>
+    <title>An open-source tool for watching lakes from space</title>
+    <link>https://rehsani.github.io/blog/urmia.html</link>
+    <guid>https://rehsani.github.io/blog/urmia.html</guid>
+    <pubDate>Fri, 10 Jul 2026 12:00:00 +0000</pubDate>
+    <description>Measuring any lake from free satellite images, and what they show about Lake Urmia.</description>
+  </item>
+  <item>
+    <title>An open dataset of dynamic AlphaEarth embeddings for the 671 CAMELS-US basins</title>
+    <link>https://rehsani.github.io/blog/alphacamels.html</link>
+    <guid>https://rehsani.github.io/blog/alphacamels.html</guid>
+    <pubDate>Tue, 30 Jun 2026 12:00:00 +0000</pubDate>
+    <description>Yearly satellite embeddings for 671 US basins, with a small Python package.</description>
+  </item>
+  <item>
+    <title>Does market timing matter?</title>
+    <link>https://rehsani.github.io/blog/timing.html</link>
+    <guid>https://rehsani.github.io/blog/timing.html</guid>
+    <pubDate>Wed, 18 Feb 2026 12:00:00 +0000</pubDate>
+    <description>Four investors, the same money, 30 years. Only their timing differs.</description>
+  </item>
+  <item>
+    <title>What if you had maxed your 401(k) every year?</title>
+    <link>https://rehsani.github.io/blog/401k.html</link>
+    <guid>https://rehsani.github.io/blog/401k.html</guid>
+    <pubDate>Tue, 17 Feb 2026 12:00:00 +0000</pubDate>
+    <description>A backtest of maxing out your contributions, in stocks and in bonds.</description>
+  </item>
+</channel>
+</rss>

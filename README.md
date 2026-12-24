@@ -21,12 +21,21 @@ finance.
 | `blog/tax-map.html` | *What Taxes Do You Actually Pay?* |
 | `blog/trip-planner.html` | *Racing the Sunset: The Tool I Built for Our Coast-to-Coast Drive* |
 | `blog/agentpair.html` | *Two Agents Are Better Than One* |
+| `404.html` | Page shown for missing addresses |
+| `feed.xml` | RSS feed |
+| `sitemap.xml` | Page list for search engines |
 | `redirects/` | Forwards from the old `blog-*.html` addresses to `blog/` |
 | `_config.yml` | Turns on the GitHub Pages redirect plugin |
 | `tax-tool/` | US Tax Map tool — total tax by county |
 | `trip-planner/` | Road Trip Planner tool |
 | `css/style.css` | Site styles |
 | `images/` | Figures and assets |
+
+## Adding a post
+
+1. Copy a recent file in `blog/` and update its title, description, canonical and share tags, byline date, structured data (`application/ld+json`), and related posts.
+2. List it in `blog.html`, under "Latest posts" in `index.html`, in `feed.xml`, and in `sitemap.xml`.
+3. Change `lastmod` in the sitemap only for pages whose content changed.
 
 ## Local preview
 

@@ -584,3 +584,21 @@ html:not(.js-nav) .top-bar .nav-links .dropdown-toggle:focus-visible + .dropdown
    fallback. <picture> is inline by default; make it a block so the layout is
    identical to the bare block-level <img> it replaced. */
 .blog-article picture { display: block; }
+.blog-article .byline { color: rgba(255,255,255,0.6); font-size: 0.9rem; margin: -1rem 0 1.5rem; }
+.blog-article .related { margin: 2.5rem 0 1.5rem; padding-top: 0.5rem; border-top: 1px solid rgba(255,255,255,0.15); }
+.blog-article .related h2 { margin-top: 1rem; }
+.blog-article .related li { margin-bottom: 0.75rem; }
+
+/* Home page: latest posts, between About and Contact. */
+#latest { background: #0d0d0d; padding: 3rem 2rem 0; }
+.latest-inner { max-width: 900px; margin: 0 auto; color: rgba(255,255,255,0.8); }
+.latest-inner h2 { margin: 0 0 1.25rem; font-size: 1.22rem; font-weight: 600; color: #fff; }
+.latest-inner ul { list-style: none; margin: 0; padding: 0; }
+.latest-inner li { margin: 0 0 1.25rem; }
+.latest-inner li a { color: #fff; font-weight: 600; }
+.latest-inner a { color: #7eb8da; text-decoration: none; }
+.latest-inner a:hover { color: #7eb8da; text-decoration: underline; }
+.latest-inner li p { margin: 0.3rem 0 0; line-height: 1.5; }
+
+/* Kept for screen readers and search engines, not shown on screen. */
+.visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
