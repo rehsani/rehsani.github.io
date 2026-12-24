@@ -734,3 +734,32 @@ html:not(.js-nav) .top-bar .nav-links .dropdown-toggle:focus-visible + .dropdown
 
 /* Kept for screen readers and search engines, not shown on screen. */
 .visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+
+/* About, zooming into the monitor. js/home-scroll.js adds .is-zoom when motion is
+   welcome: the photo sticks to the screen while scrolling moves into its monitor. The
+   text starts small on the monitor and grows with it to its normal size and place.
+   --text-h is the height of the text, --read-at how far to scroll until it is full size.
+   Text taller than the screen (--extra) then scrolls up before the section leaves. */
+.about-stage { display: none; }
+#about.is-zoom {
+  --text-top: max(calc(50vh + var(--bar-h) / 2 - var(--text-h) / 2), calc(var(--bar-h) + 0.5rem));
+  --text-top: max(calc(50svh + var(--bar-h) / 2 - var(--text-h) / 2), calc(var(--bar-h) + 0.5rem));
+  --extra: max(0px, calc(var(--text-top) + var(--text-h) + 0.5rem - 100vh));
+  --extra: max(0px, calc(var(--text-top) + var(--text-h) + 0.5rem - 100svh));
+  display: block;
+  height: calc(100vh + var(--read-at) + 40vh + var(--extra));
+  padding: 0;
+  overflow: visible;
+}
+#about.is-zoom::before, #about.is-zoom::after { content: none; }
+.is-zoom .about-stage { display: block; position: sticky; top: 0; height: 100vh; overflow: hidden; }
+.about-room, .about-storm { position: absolute; top: 0; left: 0; max-width: none; transform-origin: 0 0; }
+.about-room { width: 1344px; height: 756px; }
+.about-storm { width: 1920px; height: 1080px; }
+.about-storm img { display: block; width: 100%; height: 100%; }
+/* Darkens the storm behind the text, and the edges that meet the sections above and below. */
+.about-storm::after, .about-stage::after { content: ''; position: absolute; inset: 0; }
+.about-storm::after { background: #0d0d0d; opacity: var(--dark, 0.5); }
+.about-stage::after { background: linear-gradient(to bottom, #0d0d0d 0%, rgba(13,13,13,0.55) 12%, transparent 28%, transparent 66%, rgba(13,13,13,0.55) 86%, #0d0d0d 100%); opacity: var(--edges, 1); }
+/* The bottom margin makes the text leave together with the photo. */
+#about.is-zoom .about-inner { position: sticky; top: var(--text-top); width: min(860px, 100% - 2rem); margin: calc(var(--text-top) - 100vh) auto calc(100vh + var(--extra) - var(--text-top) - var(--text-h)); padding: 1.5rem 1rem; background: none; text-shadow: 0 1px 12px rgba(0,0,0,0.8); transform-origin: 0 0; }
