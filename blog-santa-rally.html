@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Is the Santa Claus Rally Real? — Reza Ehsani</title>
+  <meta name="description" content="Every Santa Claus rally in the S&amp;P 500 since 1928: how often it shows up, how big it is, and how recent years compare.">
+  <link rel="canonical" href="https://rehsani.github.io/blog-santa-rally.html">
+
+  <!-- Open Graph for rich previews -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Is the Santa Claus Rally Real? — Reza Ehsani">
+  <meta property="og:description" content="Every Santa Claus rally in the S&amp;P 500 since 1928: how often it shows up, how big it is, and how recent years compare.">
+  <meta property="og:url" content="https://rehsani.github.io/blog-santa-rally.html">
+  <meta property="og:image" content="https://rehsani.github.io/images/3a_santa_rally_by_year.png">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Is the Santa Claus Rally Real? — Reza Ehsani">
+  <meta name="twitter:description" content="Every Santa Claus rally in the S&amp;P 500 since 1928: how often it shows up, how big it is, and how recent years compare.">
+  <meta name="twitter:image" content="https://rehsani.github.io/images/3a_santa_rally_by_year.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/nav.js" defer></script>
+  <!-- GoatCounter: cookieless, no IPs stored. Feeds data/visitors.json via the visitor-map workflow. -->
+  <script data-goatcounter="https://rehsani.goatcounter.com/count"
+          async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+  <header class="top-bar">
+    <nav>
+      <a href="index.html" class="name">Reza Ehsani</a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html#about">About</a></li>
+        <li class="dropdown">
+          <button type="button" class="dropdown-toggle" aria-expanded="false" aria-haspopup="true">Tools</button>
+          <ul class="dropdown-menu">
+            <li><a href="tax-tool/index.html">US Tax Map</a></li>
+            <li><a href="trip-planner/index.html">Road Trip Planner</a></li>
+            <li><a href="https://github.com/rehsani/lake-area-gee" target="_blank">Lake Area from Space</a></li>
+            <li><a href="https://github.com/rehsani/alphacamels" target="_blank">AlphaCAMELS</a></li>
+          </ul>
+        </li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="https://scholar.google.com/citations?view_op=list_works&hl=en&user=kGu8lPYAAAAJ" target="_blank">Publications</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="landing" style="min-height: 20vh;"></div>
+
+  <article class="blog-article">
+    <a href="blog.html" class="back">← Back to blog</a>
+    <h1>Is the Santa Claus Rally Real?</h1>
+    <p class="meta">98 years of S&amp;P 500 data, and three misses in a row</p>
+
+    <p>
+      Every December someone on financial TV brings up the Santa Claus rally: the idea that stocks tend
+      to go up around the holidays. This year's window opened today, December 24, so I pulled the daily
+      closes back to 1928 to see whether it holds up, and whether it still works.
+    </p>
+
+    <h2>What counts as the rally</h2>
+    <p>
+      It isn't "December was good." The term comes from Yale Hirsch of the
+      <a href="https://stocktradersalmanac.com/Alert/20250103.aspx" target="_blank">Stock Trader's Almanac</a>
+      in the early 1970s, and it covers seven trading days: <strong>the last five of the year and the
+      first two of the next</strong>. This year that means the December 23 close to the January 5 close.
+    </p>
+    <ul>
+      <li><strong>Index:</strong> S&amp;P 500 daily closes (^GSPC, Yahoo Finance). Before 1957 this is the
+      90-stock index that came before it.</li>
+      <li><strong>Period:</strong> 98 windows, labeled by their December: 1928 through 2025.</li>
+      <li><strong>Price only:</strong> no dividends, fees, or taxes.</li>
+    </ul>
+
+    <h2>Every rally since 1928</h2>
+    <figure>
+      <picture>
+        <source type="image/webp" srcset="images/3a_santa_rally_by_year.webp">
+        <img src="images/3a_santa_rally_by_year.png" alt="Bar chart of the S&amp;P 500 return in each Santa Claus window from 1928 to 2025. Most bars are positive; the best is 1932 at 8.8% and the worst is 1931 at -5.0%. The last three are negative." width="1800" height="1050">
+      </picture>
+      <figcaption>Blue is a gain, red is a loss. 2006 is there too, but it was flat.</figcaption>
+    </figure>
+    <p>
+      The window was positive in <strong>75 of 98 years (77%)</strong>, with an average return of
+      <strong>1.6%</strong>. That only means something next to a baseline, because stocks go up more often
+      than not anyway. Take any seven trading days in a row since 1928 and you get a gain 57% of the time,
+      with an average of 0.2%.
+    </p>
+    <p>
+      So yes, historically there is something there. I also drew 98 random seven-day windows, 20,000 times
+      over, and not one of those draws averaged as much as Santa's 1.6%. One caution: people noticed this
+      window <em>because</em> it had done well, which makes any test like that look better than it should.
+    </p>
+
+    <h2>Is it fading?</h2>
+    <figure>
+      <picture>
+        <source type="image/webp" srcset="images/3b_santa_rally_by_era.webp">
+        <img src="images/3b_santa_rally_by_era.png" alt="Bar charts comparing the Santa Claus window with any 7 trading days across four eras. Average return falls from 2.8% in 1928-49 to 2.0%, 1.0%, and 0.8% in 2000-25. The share of positive windows is 77%, 88%, 68%, and 73%." width="1800" height="960">
+      </picture>
+      <figcaption>The rally has shrunk in size more than in frequency.</figcaption>
+    </figure>
+    <p>
+      The average has dropped in every era, from 2.8% before 1950 to 0.8% since 2000. And that 0.8% leans
+      on one year: in 2008 the market bounced 7.4% in the middle of the financial crisis. Leave it out and
+      the average since 2000 is about 0.5%.
+    </p>
+    <p>
+      The hit rate has held up better. Since 2000 the window has been positive 73% of the time, against 59%
+      for an ordinary seven days. Santa still shows up fairly often. He just brings less.
+    </p>
+    <p>
+      I wouldn't call it dead, though. There is only one window a year, so 26 years is 26 data points, and
+      with that few the drop could still be partly luck.
+    </p>
+
+    <h2>Three misses in a row</h2>
+    <p>
+      The last three windows all lost money: -0.9%, -0.5%, and -0.1%. The only other time that happened in
+      this data was 1946 through 1948. The losses were small, but the streak is rare.
+    </p>
+    <p>
+      There's an old saying that a missed rally is a warning for the year ahead: "If Santa Claus should fail
+      to call, bears may come to Broad and Wall." I checked that too, measuring from the end of each window
+      to the end of that year (2026 is left out, since it is not over yet):
+    </p>
+    <ul>
+      <li><strong>After a positive window:</strong> up 7.2% on average, and positive 65% of the time.</li>
+      <li><strong>After a negative window:</strong> up 7.4% on average, and positive 73% of the time.</li>
+    </ul>
+    <p>
+      Basically the same. If Santa skips this year too, it tells you very little about 2027.
+    </p>
+
+    <div class="highlight-box">
+      <strong>So, is it real?</strong> In the history, yes. As something to trade, not really. An average of
+      0.8% with a one in four chance of losing money is a fun statistic, not a plan.
+    </div>
+
+    <p>
+      If you're already invested, you get the rally for free whenever it shows up. That's the same place I
+      landed in <a href="blog-timing.html">Does market timing matter?</a>: being in the market matters more
+      than picking the days. Happy holidays!
+    </p>
+
+    <p><em>This is a look at past data, not investment advice.</em></p>
+
+    <p><a href="blog.html">← Back to blog</a></p>
+  </article>
+</body>
+</html>
