@@ -29,6 +29,7 @@
   <script data-goatcounter="https://rehsani.goatcounter.com/count"
           async src="//gc.zgo.at/count.js"></script>
   <script src="js/visitor-map.js" defer></script>
+  <script src="js/home-scroll.js" defer></script>
   <link rel="icon" href="favicon.ico" sizes="48x48">
   <link rel="icon" href="images/icon-192.png" type="image/png" sizes="192x192">
   <link rel="apple-touch-icon" href="images/icon-192.png">
@@ -103,20 +104,55 @@
   <section id="about">
     <div class="about-inner">
       <h2>Staff AI/ML Software Engineer · Hydrometeorologist · Finance Enthusiast</h2>
-      <p>I'm a Staff AI/ML Software Engineer and hydrometeorologist with a PhD in Hydrology and Atmospheric Sciences, and I build production ML systems for weather, water, climate, and property risk. My work centers on forecasting and remote sensing: satellite-based flood detection, including fine-tuning geospatial foundation models on radar imagery, weather nowcasting, and satellite analytics such as crop detection. I contributed to NASA's Global Precipitation Climatology Project (V3.2) and received the NASA Robert H. Goddard Award for Science as part of the GPCP team, for exceptional contributions to climate science.</p>
-      <p>On the side, I like turning data into things people can actually use: small open tools, and short write-ups of what they show, from measuring lakes from space to mapping the taxes you would pay across the country. I'm also into personal finance and investing, and I build tools and write on 401(k) strategy, retirement, and long-term wealth building, leaning on data and backtests rather than opinions.</p>
+      <p>I'm a Staff AI/ML Software Engineer and hydrometeorologist with a PhD in Hydrology and Atmospheric Sciences, building production ML systems for weather, water, climate, and property risk. My work focuses on forecasting and remote sensing—specifically weather nowcasting, fine-tuning geospatial foundation models on radar imagery for flood detection, and satellite analytics like crop mapping. Previously, I contributed to NASA’s Global Precipitation Climatology Project (V3.2) and received the NASA Robert H. Goddard Award for Science as part of the GPCP team.</p>
+      <p>On the side, I build small open tools and write short analyses that turn data into something practical—from measuring lakes from space to mapping taxes across the country. I also write and build tools around personal finance and investing, focusing on data- and backtest-driven approaches to 401(k) strategy, retirement, and long-term wealth building.</p>
     </div>
   </section>
 
   <section id="latest">
-    <div class="latest-inner">
-      <h2>Latest posts</h2>
-      <ul>
-        <li><a href="blog/santa-rally.html">Is the Santa Claus rally real?</a><p>Every holiday window in the S&amp;P 500 since 1928, and whether the rally is fading.</p></li>
-        <li><a href="blog/trip-planner.html">Racing the sunset: the tool I built for our coast-to-coast drive</a><p>A free road trip planner that shows daylight, weather, and local time along the way.</p></li>
-        <li><a href="blog/agentpair.html">Two agents are better than one</a><p>Pairing a coding agent with a reviewer, tested on 20 tasks against one agent alone.</p></li>
+    <div class="latest-screen">
+      <h2 class="visually-hidden">Latest posts</h2>
+      <ul class="scenes">
+        <li class="scene scene-santa-rally">
+          <a href="blog/santa-rally.html">
+            <div class="scene-picture"><img src="images/home-santa-rally.webp" alt="" width="1344" height="756"></div>
+            <div class="scene-text">
+              <p class="scene-topic">Personal finance</p>
+              <h3>Is the Santa Claus rally real?</h3>
+              <p>Every S&amp;P 500 holiday window since 1928.</p>
+              <span class="scene-more">Read the post</span>
+            </div>
+          </a>
+        </li>
+        <li class="scene scene-trip-planner">
+          <a href="blog/trip-planner.html">
+            <div class="scene-picture"><img src="images/home-trip-planner.webp" alt="" width="1344" height="756"></div>
+            <div class="scene-text">
+              <p class="scene-topic">AI and tools</p>
+              <h3>Racing the sunset</h3>
+              <p>A road trip planner that tracks daylight.</p>
+              <span class="scene-more">Read the post</span>
+            </div>
+          </a>
+        </li>
+        <li class="scene scene-agentpair">
+          <a href="blog/agentpair.html">
+            <div class="scene-picture"><img src="images/home-agentpair.webp" alt="" width="1344" height="756"></div>
+            <div class="scene-text">
+              <p class="scene-topic">AI and tools</p>
+              <h3>Two agents are better than one</h3>
+              <p>One coding agent against two, on 20 tasks.</p>
+              <span class="scene-more">Read the post</span>
+            </div>
+          </a>
+        </li>
       </ul>
-      <p><a href="blog.html">All posts</a></p>
+      <div class="scene-steps">
+        <button type="button" aria-label="Show post: Is the Santa Claus rally real?"></button>
+        <button type="button" aria-label="Show post: Racing the sunset"></button>
+        <button type="button" aria-label="Show post: Two agents are better than one"></button>
+      </div>
+      <a href="blog.html" class="hero-btn latest-all">All posts</a>
     </div>
   </section>
 
@@ -138,9 +174,10 @@
         <input type="email" id="contact-email-confirm" required placeholder="you@example.com" autocomplete="off">
         <p id="contact-email-mismatch" class="contact-error" hidden>Emails don’t match. Please check and try again.</p>
         <label for="contact-message">Message</label>
-        <textarea id="contact-message" name="message" required rows="5" placeholder="Your message..."></textarea>
+        <textarea id="contact-message" name="message" required rows="4" placeholder="Your message..."></textarea>
         <button type="submit">Send</button>
       </form>
+      <p class="contact-links">Or find me on <a href="https://github.com/rehsani" target="_blank">GitHub</a> and <a href="https://scholar.google.com/citations?user=kGu8lPYAAAAJ" target="_blank">Google Scholar</a>.</p>
       </div>
 
       <div class="visitors-column">
@@ -158,7 +195,7 @@
       var mismatchMsg = document.getElementById('contact-email-mismatch');
       var successDiv = document.getElementById('contact-success');
 
-      form.querySelector('input[name="_next"]').value = window.location.href.split('#')[0] + '#contact?sent=1';
+      form.querySelector('input[name="_next"]').value = window.location.origin + window.location.pathname + '?sent=1#contact';
 
       form.addEventListener('submit', function(e) {
         if (email.value !== emailConfirm.value) {
@@ -170,7 +207,7 @@
         mismatchMsg.hidden = true;
       });
 
-      if (window.location.hash === '#contact' && window.location.search.indexOf('sent=1') !== -1) {
+      if (window.location.search.indexOf('sent=1') !== -1) {
         successDiv.hidden = false;
         form.hidden = true;
       }

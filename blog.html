@@ -29,21 +29,42 @@
   <script data-goatcounter="https://rehsani.goatcounter.com/count"
           async src="//gc.zgo.at/count.js"></script>
   <style>
-    .blog-index { max-width: 820px; margin: 0 auto; padding: 3rem 1.5rem 4rem; box-sizing: border-box; }
-    .blog-index h1 { font-size: 1.75rem; font-weight: 700; color: #fff; margin: 0 0 0.5rem; }
-    .blog-index .feed-link { margin: 0; font-size: 0.9rem; }
-    .blog-index .feed-link a { color: #7eb8da; text-decoration: none; }
-    .blog-index .feed-link a:hover { text-decoration: underline; }
-    .blog-index h2 { font-size: 1.2rem; font-weight: 600; color: #7eb8da; margin: 2.5rem 0 1.25rem; }
-    .blog-index .post-list { list-style: none; margin: 0; padding: 0; }
-    .blog-index .post-list li { margin: 0 0 1.5rem; padding: 0; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 1.5rem; }
-    .blog-index .post-list li:last-child { border-bottom: none; padding-bottom: 0; }
-    .blog-index .post-list a { color: #fff; text-decoration: none; font-weight: 600; font-size: 1.1rem; }
-    .blog-index .post-list a:hover { text-decoration: underline; color: #7eb8da; }
-    .blog-index .post-summary { color: rgba(255,255,255,0.8); font-size: 0.95rem; line-height: 1.5; margin: 0.35rem 0 0; }
-    .blog-index .post-date { color: rgba(255,255,255,0.55); font-size: 0.9rem; margin-top: 0.35rem; }
-    .blog-index .back { display: inline-block; margin-bottom: 2rem; color: rgba(255,255,255,0.7); text-decoration: none; font-size: 0.95rem; }
-    .blog-index .back:hover { color: #7eb8da; text-decoration: underline; }
+    a { color: inherit; text-decoration: none; }
+    h1, h2, h3, p { margin: 0; }
+    ul { list-style: none; margin: 0; padding: 0; }
+    main { color: #fff; }
+    .rss { color: #7eb8da; }
+    .rss:hover { text-decoration: underline; }
+    .topic { color: #7eb8da; font-weight: 600; font-size: 0.9rem; }
+    .date { color: rgba(255,255,255,0.6); font-size: 0.9rem; }
+    .lead { position: relative; display: flex; align-items: flex-end; min-height: 78vh; padding: 3rem 5vw; box-sizing: border-box; overflow: hidden; }
+    .lead img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: left center; transition: transform 1.2s ease; }
+    .lead:hover img { transform: scale(1.03); }
+    .lead::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, #0d0d0d 2%, rgba(13,13,13,.55) 40%, transparent 75%); }
+    .lead div { position: relative; z-index: 1; }
+    .lead:hover h2, .lead:hover .more { text-decoration: underline; }
+    .lead h2 { text-decoration-thickness: .06em; text-underline-offset: .12em; }
+    .lead .more { display: inline-block; margin-top: 1rem; color: #7eb8da; font-weight: 600; }
+    /* Sized so a 30-character title and a 45-character summary each stay on one line. */
+    .lead h2 { font-size: min(5.4vw, 4.5rem); line-height: 1.03; letter-spacing: -0.02em; margin: .5rem 0 1rem; }
+    .lead .sum { font-size: min(1.15rem, 4.1vw); line-height: 1.6; color: rgba(255,255,255,.85); margin-bottom: .75rem; }
+    .bar { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; padding: 2rem 5vw; }
+    .bar button { font: inherit; font-weight: 600; font-size: .95rem; padding: .55rem 1.1rem; border-radius: 99px; border: 1px solid rgba(255,255,255,.35); background: none; color: #fff; cursor: pointer; }
+    .bar button[aria-pressed=true] { background: #fff; color: #0d0d0d; }
+    .bar .rss { margin-left: auto; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 2.5rem 2rem; padding: 0 5vw 5rem; }
+    .grid li[hidden] { display: none; }
+    .grid img { width: 100%; height: auto; display: block; border-radius: 12px; margin-bottom: 1rem; transition: transform .3s ease, box-shadow .3s ease; }
+    .grid a:hover img { transform: translateY(-6px); box-shadow: 0 0 0 1px rgba(126,184,218,.35), 0 10px 32px rgba(126,184,218,.35); }
+    .grid a:hover h2 { text-decoration: underline; }
+    .grid h2 { font-size: 1.3rem; line-height: 1.25; margin: .35rem 0 .5rem; }
+    .grid .sum { line-height: 1.55; color: rgba(255,255,255,.78); margin-bottom: .5rem; }
+    /* Side by side cards: title and summary each take exactly two lines, so rows line up. */
+    @media (min-width: 740px) {
+      .grid h2, .grid .sum { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+      .grid h2 { min-height: 2.5em; }
+      .grid .sum { min-height: 3.1em; }
+    }
   </style>
   <link rel="icon" href="favicon.ico" sizes="48x48">
   <link rel="icon" href="images/icon-192.png" type="image/png" sizes="192x192">
@@ -73,59 +94,34 @@
     </nav>
   </header>
 
-  <main class="blog-index">
-    <p><a href="index.html" class="back">← Back to home</a></p>
-    <h1>Blog</h1>
-    <p class="feed-link"><a href="feed.xml">RSS feed</a></p>
-    <h2>Personal finance</h2>
-    <ul class="post-list">
-      <li>
-        <a href="blog/santa-rally.html">Is the Santa Claus rally real?</a>
-        <p class="post-summary">Every holiday window in the S&amp;P 500 since 1928, and whether the rally is fading.</p>
-        <div class="post-date">December 2026</div>
-      </li>
-      <li>
-        <a href="blog/tax-map.html">What taxes do you actually pay?</a>
-        <p class="post-summary">Federal, state, sales, and property tax explained, with a map to estimate your own.</p>
-        <div class="post-date">July 2026</div>
-      </li>
-      <li>
-        <a href="blog/timing.html">Does market timing matter?</a>
-        <p class="post-summary">Four investors, the same money, 30 years. Only their timing differs.</p>
-        <div class="post-date">February 2026</div>
-      </li>
-      <li>
-        <a href="blog/401k.html">What if you had maxed your 401(k) every year?</a>
-        <p class="post-summary">A backtest of maxing out your contributions, in stocks and in bonds.</p>
-        <div class="post-date">February 2026</div>
-      </li>
-    </ul>
-    <h2>Water and Earth data</h2>
-    <ul class="post-list">
-      <li>
-        <a href="blog/urmia.html">An open-source tool for watching lakes from space</a>
-        <p class="post-summary">Measuring any lake from free satellite images, and what they show about Lake Urmia.</p>
-        <div class="post-date">July 2026</div>
-      </li>
-      <li>
-        <a href="blog/alphacamels.html">An open dataset of dynamic AlphaEarth embeddings for the 671 CAMELS-US basins</a>
-        <p class="post-summary">Yearly satellite embeddings for 671 US basins, with a small Python package.</p>
-        <div class="post-date">June 2026</div>
-      </li>
-    </ul>
-    <h2>AI and tools</h2>
-    <ul class="post-list">
-      <li>
-        <a href="blog/trip-planner.html">Racing the sunset: the tool I built for our coast-to-coast drive</a>
-        <p class="post-summary">A free road trip planner that shows daylight, weather, and local time along the way.</p>
-        <div class="post-date">December 2026</div>
-      </li>
-      <li>
-        <a href="blog/agentpair.html">Two agents are better than one</a>
-        <p class="post-summary">Pairing a coding agent with a reviewer, tested on 20 tasks against one agent alone.</p>
-        <div class="post-date">September 2026</div>
-      </li>
-    </ul>
-  </main>
+  <main><h1 class="visually-hidden">Blog</h1>
+    <a class="lead" href="blog/santa-rally.html"><img src="images/home-santa-rally.webp" alt=""><div><p class="topic">Latest post</p><h2>Is the Santa Claus rally real?</h2><p class="sum">Every S&amp;P 500 holiday window since 1928.</p><p class="date">December 2026</p><span class="more">Read the post</span></div></a>
+    <div class="bar"><button type="button" aria-pressed="true" data-t="">All</button><button type="button" aria-pressed="false" data-t="0">Personal finance</button><button type="button" aria-pressed="false" data-t="1">Water and Earth data</button><button type="button" aria-pressed="false" data-t="2">AI and tools</button><a class="rss" href="feed.xml">RSS feed</a></div>
+    <ul class="grid"><li data-topic="2"><a href="blog/trip-planner.html"><img src="images/thumb-trip-planner.webp" alt="" width="960" height="600" loading="lazy"><p class="topic">AI and tools</p><h2>Racing the sunset: a tool for our coast-to-coast drive</h2><p class="sum">A free road trip planner with daylight, weather, and local time.</p><p class="date">December 2026</p></a></li>
+<li data-topic="2"><a href="blog/agentpair.html"><img src="images/thumb-agentpair.webp" alt="" width="960" height="600" loading="lazy"><p class="topic">AI and tools</p><h2>Two agents are better than one</h2><p class="sum">A coding agent plus a reviewer, against one agent alone, on 20 tasks.</p><p class="date">September 2026</p></a></li>
+<li data-topic="0"><a href="blog/tax-map.html"><img src="images/thumb-tax-map.webp" alt="" width="960" height="600" loading="lazy"><p class="topic">Personal finance</p><h2>What taxes do you actually pay?</h2><p class="sum">Federal, state, sales, and property tax, with a map to estimate yours.</p><p class="date">July 2026</p></a></li>
+<li data-topic="1"><a href="blog/urmia.html"><img src="images/thumb-urmia.webp" alt="" width="960" height="600" loading="lazy"><p class="topic">Water and Earth data</p><h2>An open-source tool for watching lakes from space</h2><p class="sum">Measuring any lake from free satellite images, starting with Lake Urmia.</p><p class="date">July 2026</p></a></li>
+<li data-topic="1"><a href="blog/alphacamels.html"><img src="images/thumb-alphacamels.webp" alt="" width="960" height="600" loading="lazy"><p class="topic">Water and Earth data</p><h2>AlphaCAMELS: open satellite data for 671 US river basins</h2><p class="sum">Yearly satellite embeddings for each basin, with a small Python package.</p><p class="date">June 2026</p></a></li>
+<li data-topic="0"><a href="blog/timing.html"><img src="images/thumb-timing.webp" alt="" width="960" height="600" loading="lazy"><p class="topic">Personal finance</p><h2>Does market timing matter?</h2><p class="sum">Four investors, the same money, 30 years. Only their timing differs.</p><p class="date">February 2026</p></a></li>
+<li data-topic="0"><a href="blog/401k.html"><img src="images/thumb-401k.webp" alt="" width="960" height="600" loading="lazy"><p class="topic">Personal finance</p><h2>What if you had maxed your 401(k) every year?</h2><p class="sum">A backtest of maxing out your contributions, in stocks and in bonds.</p><p class="date">February 2026</p></a></li>
+</ul></main>
+  <script>
+    // Topic buttons: show only the cards of the chosen topic.
+    (function () {
+      var buttons = document.querySelectorAll('.bar button');
+      var cards = document.querySelectorAll('.grid li');
+      buttons.forEach(function (button) {
+        button.addEventListener('click', function () {
+          var topic = button.dataset.t;
+          buttons.forEach(function (other) {
+            other.setAttribute('aria-pressed', other === button);
+          });
+          cards.forEach(function (card) {
+            card.hidden = topic !== '' && card.dataset.topic !== topic;
+          });
+        });
+      });
+    })();
+  </script>
 </body>
 </html>
