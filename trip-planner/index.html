@@ -278,15 +278,18 @@ const tripLegs = () => trip.stops.flatMap((s, i) => s.drive && s.depart && trip.
 const nextDay = ymd => { const d = new Date(ymd.slice(0, 10) + 'T00:00Z'); d.setUTCDate(d.getUTCDate() + 1); return d.toISOString().slice(0, 10); };
 const tomorrow = () => { const d = new Date(); d.setDate(d.getDate() + 1);
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+// Over a day ago (false for a missing or unreadable date).
+const isPast = depart => Date.parse(depart) < Date.now() - 864e5;
 // A saved trip whose last departure was over a day ago has no forecast left. Move every departure
 // by the same number of days, so the first one is tomorrow. Returns whether the dates moved.
 function movePastTrip() {
   const departs = trip.stops.filter((s, i) => s.drive && s.depart && trip.stops[i + 1]).map(s => s.depart).sort();
-  if (!departs.length || !(Date.parse(departs[departs.length - 1]) < Date.now() - 864e5)) return false;
+  // Dates typed wrong (e.g. a 5-digit year) are not past, so such a trip stays as it is.
+  if (!departs.length || !departs.every(isPast)) return false;
   const utcDay = ymd => Date.parse(ymd.slice(0, 10) + 'T00:00Z');
   const shift = utcDay(tomorrow()) - utcDay(departs[0]);
   trip.stops.forEach(s => {
-    if (s.depart) s.depart = new Date(utcDay(s.depart) + shift).toISOString().slice(0, 10) + s.depart.slice(10);
+    if (isPast(s.depart)) s.depart = new Date(utcDay(s.depart) + shift).toISOString().slice(0, 10) + s.depart.slice(10);
   });
   return true;
 }
@@ -962,7 +965,7 @@ function drawPanel() {
     };
     row.querySelector('.drive').onchange = e => {
       s.drive = e.target.checked;
-      if (s.drive && !s.depart) {
+      if (s.drive && (!s.depart || isPast(s.depart))) {
         // Default: 7 am, the day after the previous departure (else tomorrow).
         const prev = trip.stops.slice(0, i).reverse().find(p => p.drive && p.depart);
         s.depart = `${prev ? nextDay(prev.depart) : tomorrow()}T${DEFAULT_DEPART_TIME}`;
@@ -999,6 +1002,7 @@ function drawPanel() {
     Object.keys(weather).forEach(k => delete weather[k]);
     // Forget the saved trip: the default is rebuilt (with fresh dates) on each visit until it's edited.
     try { localStorage.removeItem(STORE); } catch { /* storage off */ }
+    setStatus('dates', '');
     failed.clear(); update(false);
   };
 }
