@@ -654,7 +654,7 @@ html:not(.js-nav) .top-bar .nav-links .dropdown-toggle:focus-visible + .dropdown
 
 /* On a phone the nav links used to wrap, leaving "Contact" alone on a third
    row. Keep them on one row instead: spread them across the bar and let the
-   type shrink with the viewport. The tool pages carry a seventh link
+   type shrink with the viewport. The tool pages carry one more link
    ("Write-up"), so they get the smaller size; it is also what a browser
    without :has() falls back to. The bar therefore stays two rows tall at every
    width below 800px, and --bar-h needs no further step. */
@@ -670,8 +670,8 @@ html:not(.js-nav) .top-bar .nav-links .dropdown-toggle:focus-visible + .dropdown
     font-size: clamp(0.64rem, 2.95vw, 0.9rem);
     white-space: nowrap;
   }
-  .top-bar .nav-links:not(:has(> li:nth-child(7))) > li > a,
-  .top-bar .nav-links:not(:has(> li:nth-child(7))) > li > .dropdown-toggle {
+  .top-bar .nav-links:not(:has(> li:nth-child(8))) > li > a,
+  .top-bar .nav-links:not(:has(> li:nth-child(8))) > li > .dropdown-toggle {
     font-size: clamp(0.72rem, 3.4vw, 0.9rem);
   }
 }
