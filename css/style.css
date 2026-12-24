@@ -688,7 +688,7 @@ html:not(.js-nav) .top-bar .nav-links .dropdown-toggle:focus-visible + .dropdown
 .scene { margin-bottom: 3rem; }
 .scene a { display: block; color: #fff; text-decoration: none; }
 .scene-picture { overflow: hidden; border-radius: 14px; }
-.scene-picture img { display: block; width: 100%; height: auto; }
+.scene-picture img { display: block; width: 100%; height: auto; transform: scale(calc(1 + var(--zoom, 0) * 0.25)); }
 .scene-topic { margin: 1.25rem 0 0.4rem; font-size: 0.95rem; font-weight: 600; color: #7eb8da; }
 /* Sized so a 30-character title and a 45-character summary each stay on one line. */
 .scene h3 { margin: 0; font-size: min(1.6rem, 5.2vw); font-weight: 700; line-height: 1.15; letter-spacing: -0.02em; }

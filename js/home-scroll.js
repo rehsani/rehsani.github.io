@@ -5,8 +5,9 @@
  * Landing and About photos: move slowly closer as they scroll past.
  * About box: fades in the first time it comes into view.
  *
- * All of it is off on small or upright screens, and when the visitor asks for reduced motion.
- * The page then shows the posts as a plain list, as it does without JavaScript.
+ * On small or upright screens the posts are a plain list, as they are without JavaScript,
+ * and each photo zooms slowly while it crosses the screen.
+ * All motion is off when the visitor asks for reduced motion.
  */
 (function () {
   'use strict';
@@ -17,6 +18,7 @@
   var canPin = window.matchMedia(
     '(min-width: 1001px) and (min-height: 560px) and (orientation: landscape) and (prefers-reduced-motion: no-preference)'
   );
+  var canMove = window.matchMedia('(prefers-reduced-motion: no-preference)');
   var landing = document.querySelector('.landing-hero');
   var aboutSection = document.getElementById('about');
   var queued = false;
@@ -34,8 +36,11 @@
   /** Show the post that matches the scroll position and fill the progress bars. */
   function update() {
     queued = false;
-    if (!canPin.matches) return;
     var screen = window.innerHeight;
+    if (!canPin.matches) {
+      if (canMove.matches) zoomList(screen);
+      return;
+    }
     landing.style.setProperty('--leave', clamp(-landing.getBoundingClientRect().top / screen));
     var aboutBox = aboutSection.getBoundingClientRect();
     aboutSection.style.setProperty('--pass', clamp((screen - aboutBox.top) / (screen + aboutBox.height)));
@@ -50,6 +55,14 @@
       steps[i].style.setProperty('--progress', fill);
       if (i === current) steps[i].setAttribute('aria-current', 'step');
       else steps[i].removeAttribute('aria-current');
+    });
+  }
+
+  /** Plain list: zoom each photo from 0 to 1 as it moves from the bottom of the screen to the top. */
+  function zoomList(screen) {
+    scenes.forEach(function (scene) {
+      var box = scene.querySelector('.scene-picture').getBoundingClientRect();
+      scene.style.setProperty('--zoom', clamp((screen - box.top) / (screen + box.height)));
     });
   }
 
