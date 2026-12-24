@@ -392,12 +392,13 @@ html:not(.js-nav) .top-bar .nav-links .dropdown-toggle:focus-visible + .dropdown
 }
 
 /* Visitor map, drawn by js/visitor-map.js from data/visitors.json (see the
-   visitor-map workflow). It stops short of the form so no dots hide behind it. */
+   visitor-map workflow). It stops short of the form so no dots hide behind it,
+   and shrinks in short windows so its heading stays clear of the bar. */
 #contact .visitors-column {
   position: absolute;
   left: 0;
-  top: 50%;
-  width: min(78vw, calc(100vw - 280px));
+  top: calc(50% + var(--bar-h) / 2);
+  width: min(78vw, calc(100vw - 280px), calc((100vh - var(--bar-h) - 10rem) * 1.92));
   transform: translateY(-50%);
 }
 
