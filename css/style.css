@@ -66,6 +66,24 @@ body {
   text-decoration: underline;
 }
 
+/* GitHub icon at the end of the menu */
+.top-bar .nav-links .nav-github {
+  display: flex;
+  align-items: center;
+}
+.top-bar .nav-links .nav-github a {
+  display: flex;
+}
+.top-bar .nav-links .nav-github a:hover {
+  opacity: 0.75;
+}
+/* Room for the longer menu on the tool pages before it moves under the name. */
+@media (max-width: 960px) {
+  .top-bar .nav-links {
+    gap: 1rem;
+  }
+}
+
 /* Tools dropdown */
 .top-bar .nav-links .dropdown {
   position: relative;
@@ -563,6 +581,16 @@ html:not(.js-nav) .top-bar .nav-links .dropdown-toggle:focus-visible + .dropdown
   .top-bar .nav-links a,
   .top-bar .nav-links .dropdown-toggle {
     font-size: 0.9rem;
+  }
+  /* The menu row is full here, so the icon goes beside the name. The padding makes
+     it easier to tap. */
+  .top-bar .nav-links .nav-github {
+    position: absolute;
+    top: 0.3rem;
+    right: 0.4rem;
+  }
+  .top-bar .nav-links .nav-github a {
+    padding: 0.6rem;
   }
 
   #about {
