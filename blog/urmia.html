@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>An Open-Source Tool for Watching Lakes from Space — Reza Ehsani</title>
   <meta name="description" content="I built lake-area-gee, an open-source tool that measures any lake or reservoir from free satellite imagery. Here is what it reveals about Lake Urmia's 42-year decline.">
-  <link rel="canonical" href="https://rehsani.github.io/blog-urmia.html">
+  <link rel="canonical" href="https://rehsani.github.io/blog/urmia.html">
 
   <!-- Open Graph for rich previews -->
   <meta property="og:type" content="article">
   <meta property="og:title" content="An Open-Source Tool for Watching Lakes from Space — Reza Ehsani">
   <meta property="og:description" content="I built lake-area-gee, an open-source tool that measures any lake or reservoir from free satellite imagery. Here is what it reveals about Lake Urmia's 42-year decline.">
-  <meta property="og:url" content="https://rehsani.github.io/blog-urmia.html">
+  <meta property="og:url" content="https://rehsani.github.io/blog/urmia.html">
   <meta property="og:image" content="https://rehsani.github.io/images/urmia-truecolor-2020-07.png">
 
   <!-- Twitter Card -->
@@ -23,8 +23,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
-  <script src="js/nav.js" defer></script>
+  <link rel="stylesheet" href="../css/style.css">
+  <script src="../js/nav.js" defer></script>
   <!-- GoatCounter: cookieless, no IPs stored. Feeds data/visitors.json via the visitor-map workflow. -->
   <script data-goatcounter="https://rehsani.goatcounter.com/count"
           async src="//gc.zgo.at/count.js"></script>
@@ -37,22 +37,22 @@
 <body>
   <header class="top-bar">
     <nav>
-      <a href="index.html" class="name">Reza Ehsani</a>
+      <a href="../index.html" class="name">Reza Ehsani</a>
       <ul class="nav-links">
-        <li><a href="index.html">Home</a></li>
-        <li><a href="index.html#about">About</a></li>
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../index.html#about">About</a></li>
         <li class="dropdown">
           <button type="button" class="dropdown-toggle" aria-expanded="false" aria-haspopup="true">Tools</button>
           <ul class="dropdown-menu">
-            <li><a href="tax-tool/index.html">US Tax Map</a></li>
-            <li><a href="trip-planner/index.html">Road Trip Planner</a></li>
+            <li><a href="../tax-tool/index.html">US Tax Map</a></li>
+            <li><a href="../trip-planner/index.html">Road Trip Planner</a></li>
             <li><a href="https://github.com/rehsani/lake-area-gee" target="_blank">Lake Area from Space</a></li>
             <li><a href="https://github.com/rehsani/alphacamels" target="_blank">AlphaCAMELS</a></li>
           </ul>
         </li>
-        <li><a href="blog.html">Blog</a></li>
+        <li><a href="../blog.html">Blog</a></li>
         <li><a href="https://scholar.google.com/citations?view_op=list_works&hl=en&user=kGu8lPYAAAAJ" target="_blank">Publications</a></li>
-        <li><a href="index.html#contact">Contact</a></li>
+        <li><a href="../index.html#contact">Contact</a></li>
       </ul>
     </nav>
   </header>
@@ -60,7 +60,7 @@
   <div class="landing" style="min-height: 20vh;"></div>
 
   <article class="blog-article">
-    <a href="blog.html" class="back">← Back to blog</a>
+    <a href="../blog.html" class="back">← Back to blog</a>
     <h1>An Open-Source Tool for Watching Lakes from Space</h1>
     <p class="meta">I built <a href="https://github.com/rehsani/lake-area-gee" target="_blank">lake-area-gee</a>,
     a free tool that measures the surface area of any lake or reservoir from public satellite imagery.
@@ -103,13 +103,13 @@
     <div class="img-pair">
       <figure>
         <picture>
-          <source type="image/webp" srcset="images/urmia-truecolor-2020-07.webp">
-          <img src="images/urmia-truecolor-2020-07.png" alt="Satellite photo of Lake Urmia, July 2020" width="682" height="768">
+          <source type="image/webp" srcset="../images/urmia-truecolor-2020-07.webp">
+          <img src="../images/urmia-truecolor-2020-07.png" alt="Satellite photo of Lake Urmia, July 2020" width="682" height="768">
         </picture>
         <figcaption>Lake Urmia as the satellite sees it — July 2020, Sentinel-2.</figcaption>
       </figure>
       <figure>
-        <img src="images/urmia-watermask-2020-07.png" alt="Computed water map for the same scene" width="682" height="768">
+        <img src="../images/urmia-watermask-2020-07.png" alt="Computed water map for the same scene" width="682" height="768">
         <figcaption>The water map lake-area-gee computes from the same image: 4,686 square kilometers.</figcaption>
       </figure>
     </div>
@@ -117,8 +117,8 @@
     <h2>What 42 years look like</h2>
     <figure>
       <picture>
-        <source type="image/webp" srcset="images/urmia-seasonal-s2-vs-landsat.webp">
-        <img src="images/urmia-seasonal-s2-vs-landsat.png" alt="Surface-area history of Lake Urmia, 1984 to 2026, from Landsat and Sentinel-2" width="1800" height="1050">
+        <source type="image/webp" srcset="../images/urmia-seasonal-s2-vs-landsat.webp">
+        <img src="../images/urmia-seasonal-s2-vs-landsat.png" alt="Surface-area history of Lake Urmia, 1984 to 2026, from Landsat and Sentinel-2" width="1800" height="1050">
       </picture>
       <figcaption>Top: the full Landsat record, one point per season. Bottom: recent years measured by both
       satellite families independently — in summer they agree to within a fraction of a percent.</figcaption>
@@ -142,8 +142,8 @@
     </p>
     <figure>
       <picture>
-        <source type="image/webp" srcset="images/urmia-monthly-s2.webp">
-        <img src="images/urmia-monthly-s2.png" alt="Monthly surface-area measurements, 2017 to 2026" width="1650" height="750">
+        <source type="image/webp" srcset="../images/urmia-monthly-s2.webp">
+        <img src="../images/urmia-monthly-s2.png" alt="Monthly surface-area measurements, 2017 to 2026" width="1650" height="750">
       </picture>
       <figcaption>Month-by-month measurements from Sentinel-2 (2017–2026) resolve that seasonal breathing in detail.</figcaption>
     </figure>

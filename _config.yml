@@ -1,0 +1,4 @@
+# GitHub Pages builds this repo with Jekyll. The pages are plain HTML and pass
+# through untouched; the plugin only builds the old-address forwards in redirects/.
+plugins:
+  - jekyll-redirect-from

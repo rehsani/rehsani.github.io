@@ -1,6 +1,6 @@
 /**
  * Shared top-bar nav behaviour, loaded by every page on the site (root pages as
- * `js/nav.js`, the tax tool as `../js/nav.js`).
+ * `js/nav.js`, blog posts and the tax tool as `../js/nav.js`).
  *
  * CSS alone opens the Tools dropdown on :hover, which leaves out keyboard and
  * touch users. This script adds click/tap toggling and Escape-to-close on top of
