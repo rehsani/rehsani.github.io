@@ -150,6 +150,8 @@
         return d.label + ": " + d.count + (d.count === 1 ? " visitor" : " visitors");
       });
 
+    replayDotAnimation(dot);
+
     // Visits with no joinable code at all (Kosovo) have no dot but stay in the
     // caption totals.
     var total = data.total || values.reduce(function (a, b) { return a + b; }, 0);
@@ -158,6 +160,24 @@
       " from " + nCountries + (nCountries === 1 ? " country" : " countries");
     d3.select(mount).append("p").attr("class", "visitors-caption").text(caption);
     lightUpWhenSeen();
+  }
+
+  function replayDotAnimation(dot) {
+    var nodes = dot.nodes();
+    var lastDot = nodes[nodes.length - 1];
+    if (!lastDot) return;
+
+    lastDot.addEventListener("animationend", function (event) {
+      if (event.target !== lastDot || event.animationName !== "visitor-dot-appear") return;
+      window.setTimeout(function () {
+        window.requestAnimationFrame(function () {
+          mount.classList.remove("is-lit");
+          window.requestAnimationFrame(function () {
+            mount.classList.add("is-lit");
+          });
+        });
+      }, 1800);
+    });
   }
 
   // The map loads a little before it is on screen, so the dots wait for this.

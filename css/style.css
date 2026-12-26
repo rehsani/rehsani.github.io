@@ -446,10 +446,14 @@ html:not(.js-nav) .top-bar .nav-links .dropdown-toggle:focus-visible + .dropdown
   color: #fff;
 }
 
-/* Dots light up one by one when the map comes into view. */
+/* Dots light up one by one, then replay after a short pause. */
 @media (prefers-reduced-motion: no-preference) {
   .visitors-svg .visitor-dot { opacity: 0; transform: scale(0.2); transform-box: fill-box; transform-origin: center; }
-  .is-lit .visitor-dot { opacity: 1; transform: none; transition: opacity 0.5s ease var(--delay, 0s), transform 0.5s ease var(--delay, 0s); }
+  .is-lit .visitor-dot { animation: visitor-dot-appear 0.5s ease var(--delay, 0s) both; }
+  @keyframes visitor-dot-appear {
+    from { opacity: 0; transform: scale(0.2); }
+    to { opacity: 1; transform: none; }
+  }
 }
 
 #contact .visitors-status {
